@@ -10,6 +10,10 @@ My HPC account is `etdoan@bora.sciclone.wm.edu`; course work belongs in `~/scr10
 
 See the [four-lab completion audit](weekly-notes/lab-completion-audit.qmd) for verified results and remaining work.
 
+See the [catch-up record for earlier labs](weekly-notes/lab-catch-up-2026-11-02.qmd),
+[October 5 differential expression lab](guided-labs/diff-gene-expression.qmd), and
+[October 19 DGE visualizations and follow-up](guided-labs/dge-wrap-up-viz.qmd).
+
 # Using the lab notebook
 
 The goal for this repository/notebook is to serve as a template that you can modify to establish your very own digital lab notebook!
