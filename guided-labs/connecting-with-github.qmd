@@ -50,14 +50,14 @@ impress (your bioinformatics prof?!) as **you are going to do a great job and sh
 
 GitHub Checklist:
 
-- [x] Make a GitHub Repository
-- [x] Set-up the lab notebook
-- [x] Save the notebook online as a website!
-- [x] Update the lab notebook!
-- [x] Make a new post!
-- [x] "Push" the changes
-- [x] Be patient (worst check list option)
-- [x] View your changes online!
+- [ ] Make a GitHub Repository
+- [ ] Set-up the lab notebook
+- [ ] Save the notebook online as a website!
+- [ ] Update the lab notebook!
+- [ ] Make a new post!
+- [ ] "Push" the changes
+- [ ] Be patient (worst check list option)
+- [ ] View your changes online!
 
 ## Setting up and managing your GitHub!
 
@@ -91,12 +91,12 @@ and setup your lab notebook webpage!
 
 8. Committing those changes before pushing them!
    ```bash
-   git commit -m "Update lab notebook"
+   git commit -m "Update guided labs"
    ```
 
 9. Pushing those changes
    ```bash
-   git push
+   git push origin main
    ```
 
    Please do **not** store your git-token here! This will be publicly available.
@@ -107,9 +107,9 @@ and setup your lab notebook webpage!
 
 ## Setting up your notebook site!
 
-My repository is `EthanDoan0517/Bio404L`. In GitHub Settings → Pages, the site should publish from the `main` branch and `/docs` folder, matching `output-dir: docs` in `_quarto.yml`.
+Put your notes here!!!
 
-The notebook URL is <https://ethandoan0517.github.io/Bio404L/>. After editing `.qmd` files, I render the website, inspect the changed pages, then commit both the source and generated `docs` files.
+GitHub Pages settings: `main` branch, `/docs` folder.
 
 Wait for it to load ... (so hard to do)
 
@@ -120,7 +120,12 @@ Make sure to email your prof about your link!
 
 Now, try and upload all your cool changes to GitHub!
 
-A new note needs a descriptive title, author (`Ethan Doan`), date, and project in its YAML header. I save weekly notes under `weekly-notes/` so that the listing can discover them.
+Put really good notes here!!!
+
+```bash
+quarto render
+git status
+```
 
 Remember the order is:
 
@@ -132,14 +137,11 @@ Remember the order is:
 
 # Quick Reference
 
+Make a small reference guide of steps for yourself down here!
+
 ```bash
-git pull --ff-only
-# Edit the notebook .qmd files.
 quarto render
-git status
 git add .
-git commit -m "Update lab notebook"
+git commit -m "Update notebook"
 git push origin main
 ```
-
-Review the changes before committing. Open the published page after deployment to check the result.

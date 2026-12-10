@@ -37,9 +37,9 @@ Throughout the labs, you will gain hands-on experience with essential *bash* com
 I strongly suggest asking questions today while the exercise is fresh in your mind (and while your classmates are around to help you!).
 
 ### Accessing the HPC at William & Mary
-- [x] Access William & Mary's HPC
-- [x] Make the first container on the HPC
-- [x] Install some software into that container
+- [ ] Access William & Mary's HPC
+- [ ] Make the first container on the HPC
+- [ ] Install some software into that container
 
 ## Before we get started
 All of the labs for this course will be in QuartoMD format like this. You will be required to copy
@@ -104,7 +104,7 @@ For both PCs and Macs, I recommend using the terminal to access SciClone.
 2. Connect to the remote server using `ssh` with your username:
 
    ::: {.callout-note title="SSH into Bora"}
-   My W&M username is `etdoan`.
+   In the code below, replace `wm-username` with your W&M username!
    ```bash
    ssh etdoan@bora.sciclone.wm.edu
    ```
@@ -343,9 +343,13 @@ In it we will install several pieces of software:
    ```
 10. Once this is finished, you will need to make one more container! Updating the
 `prep_conda_env.sh` script, you will need to:
-   - [x] create a new container called `txpt_quant`
-   - [x] install `salmon`
-   - [x] install `star`
+   - [ ] create a new container called `txpt_quant`
+   - [ ] install `salmon`
+   - [ ] install `star`
+
+    ```bash
+    conda create -n txpt_quant salmon star -y
+    ```
 
    Make sure this is run before we meet next!
 
@@ -395,12 +399,12 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 
 2. Move into your Biol404L directory
    ```bash
-   cd scr10/Biol404L
+   cd ~/scr10/Biol404L
    ```
 
 3. Make two new directories, `raw_read_prep` and `transcript_quantification`, in your Biol404L directory
    ```bash
-   mkdir raw_read_prep transcript_quantification
+   mkdir -p raw_read_prep transcript_quantification
    ```
 
 4. Activate your conda `sra_prep` container (make sure to load miniforge3 first)

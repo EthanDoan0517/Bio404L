@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-08-31">
 <meta name="keywords" content="conda, container, hpc, install">
 
-<title>Accessing W&amp;M’s HPC – Ethan Doan’s Lab Notebook</title>
+<title>Accessing W&amp;M’s HPC – My lab notebook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Ethan Doan’s Lab Notebook</span>
+    <span class="navbar-title">My lab notebook</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -258,9 +258,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="accessing-the-hpc-at-william-mary" class="level3">
 <h3 class="anchored" data-anchor-id="accessing-the-hpc-at-william-mary">Accessing the HPC at William &amp; Mary</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Access William &amp; Mary’s HPC</label></li>
-<li><label><input type="checkbox" checked="">Make the first container on the HPC</label></li>
-<li><label><input type="checkbox" checked="">Install some software into that container</label></li>
+<li><label><input type="checkbox">Access William &amp; Mary’s HPC</label></li>
+<li><label><input type="checkbox">Make the first container on the HPC</label></li>
+<li><label><input type="checkbox">Install some software into that container</label></li>
 </ul>
 </section>
 <section id="before-we-get-started" class="level2">
@@ -344,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>My W&amp;M username is <code>etdoan</code>.</p>
+<p>In the code below, replace <code>wm-username</code> with your W&amp;M username!</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
@@ -605,17 +605,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Once this is finished, you will need to make one more container! Updating the <code>prep_conda_env.sh</code> script, you will need to:</p></li>
 </ol>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">create a new container called <code>txpt_quant</code></label></li>
-<li><label><input type="checkbox" checked="">install <code>salmon</code></label></li>
-<li><label><input type="checkbox" checked="">install <code>star</code></label></li>
+<li><label><input type="checkbox">create a new container called <code>txpt_quant</code></label></li>
+<li><label><input type="checkbox">install <code>salmon</code></label></li>
+<li><label><input type="checkbox">install <code>star</code></label></li>
 </ul>
+<pre><code>```bash
+conda create -n txpt_quant salmon star -y
+```</code></pre>
 <p>Make sure this is run before we meet next!</p>
 <ol start="11" type="1">
 <li><p>Once your job is finished, activate your container!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate sra_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate sra_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If it works, you will see <code>(sra_prep)</code> on the left-hand side of the terminal!</p></li>
 <li><p>Look at the <code>fastp</code> help message and all its options (so many)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="at">-h</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="at">-h</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Using <code>-h</code> with <em>most</em> tools will bring up usage information along with all their options. It is a <del>lazy</del> nice way to make to sure that the software is installed!</p></li>
 <li><p>To exit the HPC, simply press <code>ctl</code>+<code>d</code> at the same time! You should see something like: <code>Connection to bora.sciclone.wm.edu closed.</code></p></li>
 </ol>
@@ -634,16 +637,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
 <ol type="1">
 <li><p>Use <code>ssh</code> to log onto <code>bora</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Move into your Biol404L directory</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scr10/Biol404L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/Biol404L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Make two new directories, <code>raw_read_prep</code> and <code>transcript_quantification</code>, in your Biol404L directory</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> raw_read_prep transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> raw_read_prep transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Activate your conda <code>sra_prep</code> container (make sure to load miniforge3 first)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniforge3/24.9.2-0</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate sra_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniforge3/24.9.2-0</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate sra_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
-
 
 
 </section>

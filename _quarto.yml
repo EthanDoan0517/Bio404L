@@ -3,7 +3,7 @@ project:
   output-dir: docs
 
 website:
-  title: "Ethan Doan’s Lab Notebook"
+  title: "My lab notebook"
   navbar:
     background: "#4A7862"
     foreground: "#F3F3EE"

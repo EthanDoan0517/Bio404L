@@ -47,11 +47,11 @@ powerful, as it really is **practice, practice, practice**!
 Make sure to ask questions as needed!
 
 ### Moving files, `Salmon`, Transcript Abundance!
-- [x] Logging on to the HPC!
-- [x] Uploading files to the HPC
-- [x] Quantifying transcript abundance
-- [x] Downloading the resulting table(s)!
-- [x] Setting up for Differential Gene Expression
+- [ ] Logging on to the HPC!
+- [ ] Uploading files to the HPC
+- [ ] Quantifying transcript abundance
+- [ ] Downloading the resulting table(s)!
+- [ ] Setting up for Differential Gene Expression
 
 ---
 
@@ -86,9 +86,8 @@ manipulation to prepare everything.
 7. You will use your **local** terminal (not connected to the HPC) to upload data
 to the `transcript_quantification`.
    ```bash
-   # Local Git Bash: course files found on this computer.
-   cd ~/Desktop/Guided_DGE_Data/Guided_DGE_Data
-   scp Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/
+   cd ~/Desktop/bioinformatics/Guided_DGE_Data/Guided_DGE_Data
+   scp Drosophila.Transcriptome.fasta Drosophila.Genome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/
    ```
 
    `scp` works by moving files **from** a location **to** another location.
@@ -163,6 +162,11 @@ files from the HPC.
 3. Now we can prepare to generate the `Salmon` index. First, load `conda` and
 activate the `txpt_quant` container.
 
+
+   ```bash
+   module load miniforge3/24.9.2-0
+   conda activate txpt_quant
+   ```
    If you do not have the `txpt_quant` container, refer back to the
    `access-setup-hpc` guided lab on how to make new containers and install software.
 
@@ -214,8 +218,8 @@ run each time this script is submitted.
    ```bash
    salmon quant -i dmel_index \
       -l A \
-      -1 ../raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz \
-      -2 ../raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz \
+      -1 ~/scr10/Biol404L/raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz \
+      -2 ~/scr10/Biol404L/raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz \
       -p 8 \
       -o Salmon_Quant/Dmel_Maine_21C_Rep1_Quant
    ```
@@ -245,7 +249,7 @@ and update these files repeatedly will help it become more familiar and easy to 
 the trimmed reads in the script. Especially, as you should be working in your
 `transcript_quantification` folder, we do not have to any confusing navigation.
 
-   The paths below use my `scr10` directory on the HPC.
+   In the code below are the `PATH`s to ***my*** files. You should update it accordingly!
    ```bash
    salmon quant \
         -i dmel_index \
@@ -283,15 +287,15 @@ transcript-level quantification files from `Salmon`
 5. You should see the `Guided_DGE_Analysis` on your `Desktop`
 
 6. Inside that folder, make the following new folders
-   - [x] `quant_data`
-   - [x] `metadata`
-   - [x] `results`
+   - [ ] `quant_data`
+   - [ ] `metadata`
+   - [ ] `results`
 
 7. Open a new **local** terminal and move into `quant_data` folder inside the `Guided_DGE_Analysis` folder
 
    ::: {.callout-tip title="In case you get stumped" collapse="true"}
    ```bash
-   cd ~/Desktop/Guided_DGE_Analysis/quant_data
+   cd ~/Desktop/bioinformatics/Guided_DGE_Analysis/quant_data
    ```
    :::
 
@@ -342,9 +346,8 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 3. In a new terminal, copy files for today's lab to the `transcript_quantification`
 folder on the HPC
    ```bash
-   # Local Git Bash: course files found on this computer.
-   cd ~/Desktop/Guided_DGE_Data/Guided_DGE_Data
-   scp Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/
+   cd ~/Desktop/bioinformatics/Guided_DGE_Data/Guided_DGE_Data
+   scp Drosophila.Transcriptome.fasta Drosophila.Genome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/
    ```
 
 4. Prepare the `Salmon` index files! -- ONLY NEEDS TO BE DONE ONE TIME!
@@ -355,11 +358,6 @@ folder on the HPC
 
    b. Edit your `salmon_run.sh` file to run just the index-creation step
       ```bash
-      module load miniforge3/24.9.2-0
-      conda activate txpt_quant
-      # First use: copy the SLURM script without overwriting an existing one.
-      cp -n ../Slurm_Scripts/sra_fastq_trim.sh salmon_run.sh
-      # Replace fastp with salmon index; use Drosophila.decoys.txt.
       nano salmon_run.sh
       ```
 
@@ -371,8 +369,6 @@ folder on the HPC
    a. Edit your `salmon_run.sh` file to run just the quantification steps with the
    appropriate pair of reads
       ```bash
-      # Wait for indexing to succeed; comment out the index command.
-      # Add salmon quant with the paired trimmed reads for each sample.
       nano salmon_run.sh
       ```
 
@@ -385,8 +381,7 @@ folder on the HPC
 6. In your local terminal, move into the `quant_data` folder inside the
 `Guided_DGE_Analysis` folder that you already created
    ```bash
-   # Local Git Bash; if Desktop is redirected, use its actual location.
-   cd ~/Desktop/Guided_DGE_Analysis/quant_data
+   cd ~/Desktop/bioinformatics/Guided_DGE_Analysis/quant_data
    ```
 
 7. Download all the outputs from the `Salmon_Quant` folder on the HPC to the

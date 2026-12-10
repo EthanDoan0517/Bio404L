@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-10-19">
 <meta name="keywords" content="deseq2, r, expression">
 
-<title>DGE Vizualizations and Follow-up – Ethan Doan’s Lab Notebook</title>
+<title>DGE Vizualizations and Follow-up – My lab notebook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Ethan Doan’s Lab Notebook</span>
+    <span class="navbar-title">My lab notebook</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -184,7 +184,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#other-cool-visualizations-played-with-too-late-on-sunday-to-break-down" id="toc-other-cool-visualizations-played-with-too-late-on-sunday-to-break-down" class="nav-link" data-scroll-target="#other-cool-visualizations-played-with-too-late-on-sunday-to-break-down">Other cool visualizations (played with too late on Sunday to break down)</a></li>
   </ul></li>
   <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a></li>
-</ul>
+  </ul>
 </nav>
     </div>
 <!-- main -->
@@ -248,61 +248,66 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="moving-files-deseq2-differential-gene-expression" class="level3">
 <h3 class="anchored" data-anchor-id="moving-files-deseq2-differential-gene-expression">Moving files, <code>DESeq2</code>, Differential Gene Expression!</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Installing R packages</label></li>
-<li><label><input type="checkbox" checked="">Re-assessing differential gene expression!</label></li>
-<li><label><input type="checkbox" checked="">Data visualization!</label></li>
-<li><label><input type="checkbox" checked="">Gene ontology enrichment analysis</label></li>
+<li><label><input type="checkbox">Installing R packages</label></li>
+<li><label><input type="checkbox">Re-assessing differential gene expression!</label></li>
+<li><label><input type="checkbox">Data visualization!</label></li>
+<li><label><input type="checkbox">Gene ontology enrichment analysis</label></li>
 </ul>
 <hr>
 </section>
 <section id="installing-the-necessary-r-packages" class="level2">
 <h2 class="anchored" data-anchor-id="installing-the-necessary-r-packages">Installing the necessary R packages</h2>
 <p>Following last week’s steps for installations, we need to install a few more packages for today.</p>
-<p>Using BiocManager, install: - [x] clusterProfiler - [x] AnnotationHub - [x] ashr</p>
-<p>We also need to install a few “normal” packages that may not be pre-installed yet - [x] ggplot2 - [x] dplyr - [x] RColorBrewer - [x] tibble - [x] tidyr - [x] scales</p>
+<p>Using BiocManager, install: - [ ] clusterProfiler - [ ] AnnotationHub - [ ] ashr</p>
+<p>We also need to install a few “normal” packages that may not be pre-installed yet - [ ] ggplot2 - [ ] dplyr - [ ] RColorBrewer - [ ] tibble - [ ] tidyr - [ ] scales</p>
 <p>Once installed, make sure to load the libraries too! You can follow the example below</p>
-<pre class="sourceCode r"><code>library(ggplot2)
-library(dplyr)
-library(RColorBrewer)
-library(tibble)
-library(tidyr)
-library(scales)
-library(clusterProfiler)
-library(AnnotationHub)
-library(ashr)</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">ggplot2</span><span class="kw">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">dplyr</span><span class="kw">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">RColorBrewer</span><span class="kw">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">tibble</span><span class="kw">)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">tidyr</span><span class="kw">)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">scales</span><span class="kw">)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">AnnotationHub</span><span class="kw">)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">clusterProfiler</span><span class="kw">)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">ashr</span><span class="kw">)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">library</span><span class="er">(</span><span class="ex">enrichplot</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 <section id="preparing-todays-lab" class="level2">
 <h2 class="anchored" data-anchor-id="preparing-todays-lab">Preparing today’s lab</h2>
-<p>Today, we will re-work some of our differential gene expression analyses from last week. There are two reasons for this: 1) practice! and 2) there is a more appropriate means to shrink the log2-fold change. The follow-up uses <code>ashr</code>, which supports arbitrary contrasts. <code>apeglm</code> also works with suitable coefficients in multi-factor designs; this is not a general rule that multi-factor designs require <code>ashr</code>.</p>
+<p>Today, we will re-work some of our differential gene expression analyses from last week. There are two reasons for this: 1) practice! and 2) there is a more appropriate means to shrink the log2-fold change. We were using <code>apeglm</code>, but for multi-factor designs, we ought to be using <code>ashr</code> instead.</p>
 <p>To prepare for the lab, we will start with re-“shrinking” your differential gene expression data!</p>
 <p>Following last week’s lab, we removed rows (genes) with minimal numbers of reads found in the entire row.</p>
 <ol type="1">
 <li><p>Make sure to remove the rows from your <code>dds</code> (DESeq2 dataset), following last week’s example</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>good_rows <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">counts</span>(dds)) <span class="sc">&gt;=</span> <span class="dv">10</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> dds[good_rows,]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">good_rows</span> <span class="op">&lt;</span>- rowSums<span class="er">(</span><span class="ex">counts</span><span class="er">(</span><span class="ex">dds</span><span class="kw">))</span> <span class="op">&gt;</span>= <span class="ex">10</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">dds</span> <span class="op">&lt;</span>- dds<span class="pp">[</span><span class="ss">good_rows,</span><span class="pp">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now we are going to explicitly set the “base” comparison that we want to run. Think of this as the <code>control</code> value. In our dataset, there is no explicit <code>control</code>. This means that we need to pick a reference point, and I think the <code>Maine 21C</code> fits that perfectly!</p>
 <p>So we will “relevel” our dataset accordingly.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dds<span class="sc">$</span>group <span class="ot">&lt;-</span> <span class="fu">relevel</span>(dds<span class="sc">$</span>group, <span class="at">ref =</span> <span class="st">"Maine_21C"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeq</span>(dds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dds</span><span class="va">$group</span> <span class="op">&lt;</span>- relevel<span class="er">(</span><span class="ex">dds</span><span class="va">$group</span><span class="ex">,</span> ref = <span class="st">"Maine_21C"</span><span class="kw">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">dds</span> <span class="op">&lt;</span>- DESeq<span class="er">(</span><span class="ex">dds</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now let’s check for the differentially expressed genes in our dataset! Do recall that this is inherently a pairwise comparison. I do think it is important to decide which comparisons will actually make sense.</p>
 <p>Let’s start with the high and low temperature Maine samples!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>result_maine_21C_29C_ashr <span class="ot">&lt;-</span> <span class="fu">lfcShrink</span>(dds, <span class="at">contrast=</span><span class="fu">c</span>(<span class="st">"group"</span>, <span class="st">"Maine_29C"</span>, <span class="st">"Maine_21C"</span>), <span class="at">type =</span> <span class="st">'ashr'</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">result_maine_21C_29C_ashr</span> <span class="op">&lt;</span>- lfcShrink<span class="er">(</span><span class="ex">dds,</span> contrast=c<span class="er">(</span><span class="st">"group"</span><span class="ex">,</span> <span class="st">"Maine_29C"</span>, <span class="st">"Maine_21C"</span><span class="kw">)</span><span class="ex">,</span> type = <span class="st">'ashr'</span>, alpha = 0.05<span class="kw">)</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(result_maine_21C_29C_ashr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">summary</span><span class="er">(</span><span class="ex">result_maine_21C_29C_ashr</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
-<div class="callout callout-style-default callout-caution callout-titled" title="Technical clarification">
+<div class="callout callout-style-default callout-caution callout-titled" title="Cautionary Note">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Caution</span>Technical clarification
+<span class="screen-reader-only">Caution</span>Cautionary Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>lfcShrink()</code> changes fold-change estimates and uncertainty. In this workflow the raw Wald-test p-values and BH-adjusted p-values are retained. A post hoc absolute-fold-change cutoff can change which genes are selected after shrinking. The fitted course model is <code>~ group</code>, with four geography/temperature combinations. These pairwise comparisons do not by themselves test an interaction.</p>
-<p>Reference: <a href="https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html">DESeq2’s official workflow</a>.</p>
+<p>If you compare the <code>summary()</code> of the two different <code>lfcshrink</code> methods, you will notice quite a substantial difference in the number of DGE’s that are inferred!</p>
+<p>This is totally normal and expected.</p>
+<p><code>apeglm</code> is the recommended approach by the <code>DESeq2</code> authors, in part because it is <strong><em>very</em></strong> aggressive in its “shrinking”. However, it does not handle interactions as well.</p>
+<p>Remember interactions are tricky and are found in many datasets. In our example, there is likely an interaction between geographic locaiton and response to stress. Most Mainers would tell you that 21C is already a pretty warm day, with 29C being a rare heatwave day (or it used to be), whereas 21C would be quite cold for Panama.</p>
+<p>This is an interaction that <code>apeglm</code> would be less good at tackling. That’s where <code>ashr</code> comes in, as it handles multi-factor designs and interactions very well!</p>
+<p>At the end of the day, it is your choice, but it should be an informed choice!</p>
 </div>
 </div>
 <p>We are ready to visualize our data!</p>
@@ -314,33 +319,33 @@ library(ashr)</code></pre>
 <p>Ready to dive in?</p>
 <ol type="1">
 <li><p>We have built and linked our dataset names into our metadata table, but we can still make this better! We are going to make a new column, with the names being the geographyic location, temperature, and replicate (e.g., <code>Maine_21C_1</code>)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>samples<span class="sc">$</span>sample_name <span class="ot">&lt;-</span> <span class="fu">paste</span>(samples<span class="sc">$</span>Geographic.Location, samples<span class="sc">$</span>Temperature, samples<span class="sc">$</span>Replicate, <span class="at">sep =</span> <span class="st">"_"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samples</span><span class="va">$sample_name</span> <span class="op">&lt;</span>- paste<span class="er">(</span><span class="ex">samples</span><span class="va">$Geographic</span><span class="ex">.Location,</span> samples<span class="va">$Temperature</span>, samples<span class="va">$Replicate</span>, sep = <span class="st">"_"</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Typically, the <code>dds</code> dataframe has unlabeled columns, but we want to make sure to link the columns to the sample those data represent</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(dds) <span class="ot">&lt;-</span> samples<span class="sc">$</span>sample_name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">colnames</span><span class="er">(</span><span class="ex">dds</span><span class="kw">)</span> <span class="op">&lt;</span>- <span class="ex">samples</span><span class="va">$sample_name</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now let’s normalize the read counts, while updating the column names to be easier to follow. You will see <code>%&gt;%</code>, which simply is the <code>R</code> version of the <code>|</code>. In your terminal <code>|</code> is known as a “pipe” character. It implies the the output of a task is passed along to the next task, where the first task is to the <code>left</code> of the <code>|</code> character. <code>R</code> allows us to do this too!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>normalized_counts <span class="ot">&lt;-</span> <span class="fu">counts</span>(dds, <span class="at">normalized=</span>T) <span class="sc">%&gt;%</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">data.frame</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="at">var=</span><span class="st">"gene"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">normalized_counts</span> <span class="op">&lt;</span>- counts<span class="er">(</span><span class="ex">dds,</span> normalized=T<span class="kw">)</span> <span class="ex">%</span><span class="op">&gt;</span>%</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">data.frame()</span> <span class="ex">%</span><span class="op">&gt;</span>%</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">rownames_to_column</span><span class="er">(</span><span class="va">var</span><span class="op">=</span><span class="st">"gene"</span><span class="kw">)</span> <span class="ex">%</span><span class="op">&gt;</span>%</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <p>We are saving a lot of steps into the <code>normalized_counts</code> variable. First, we are generating a table of normalized counts. Then, using <code>%&gt;%</code>, we are taking those normalized counts, and converting them to a data-frame format. Afterwards, we are renaming the rows to match their <code>gene</code> names. Finally, we are saving it in a <code>tibble</code> format, which makes pretty tables.</p>
 <p>A lot done in one small command! This is really cool and a common part of many bioinformatic pipelines.</p>
 <ol start="4" type="1">
 <li><p>Go ahead and use <code>head</code> to look at the top few rows of the <code>normalized_counts</code> table!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(normalized_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span><span class="er">(</span><span class="ex">normalized_counts</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>We are about to build our heatmap! It is not a bad plan to pick out which color palette to use. I am a huge fan of cold-warm (blue-red), but there are so many to play with! We can specify the number of colors to be in our palette too!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>heat_colors <span class="ot">&lt;-</span> <span class="fu">rev</span>(<span class="fu">brewer.pal</span>(<span class="dv">6</span>, <span class="st">"RdYlBu"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">heat_colors</span> <span class="op">&lt;</span>- rev<span class="er">(</span><span class="ex">brewer.pal</span><span class="er">(</span><span class="ex">6,</span> <span class="st">"RdYlBu"</span><span class="kw">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now let’s make our heatmap, it’s going to be intense!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(normalized_counts[<span class="dv">2</span><span class="sc">:</span><span class="dv">13</span>],</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> heat_colors,</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">cluster_rows =</span> T,</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">cluster_cols =</span> T,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">show_rownames =</span> F,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">border_color =</span> <span class="cn">NA</span>,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">fontsize =</span> <span class="dv">10</span>,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">scale =</span> <span class="st">"row"</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">treeheight_row =</span> <span class="dv">0</span>,</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">height =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pheatmap</span><span class="er">(</span><span class="va">normalized_counts</span><span class="op">[</span><span class="dv">2</span>:13<span class="op">]</span><span class="ex">,</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>      <span class="ex">color</span> = heat_colors,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>      <span class="ex">cluster_rows</span> = T,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>      <span class="ex">cluster_cols</span> = T,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>      <span class="ex">show_rownames</span> = F,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>      <span class="ex">border_color</span> = NA,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>      <span class="ex">fontsize</span> = 10,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>      <span class="ex">scale</span> = <span class="st">"row"</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>      <span class="ex">treeheight_row</span> = 0,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>      <span class="ex">height</span> = 20<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>There is a lot in this command! We will talk about <code>slicing</code> in the lecture, but that’s what we are doing with our <code>normalized_counts</code> table! We are generating a heatmap for columns 2-13, which correspond to our 12 samples!</p>
 <ul>
 <li>cluster_rows = T :: cluster the rows (genes) by their expression patterns</li>
@@ -355,38 +360,37 @@ library(ashr)</code></pre>
 <p>Whew, this sure looks complicated!</p></li>
 <li><p>Feel free to interactively save these plots. I almost always do all my “additions” to these plots using other tools (Inkscape is great, free, and does everything Adobe Illustrator can do!).</p></li>
 <li><p>Now let’s make a volcano plot! This is inherently pairwise, so we will use the <code>result_maine_21C_29C_ashr</code> data we already prepared today. First, we will update this table by adding <code>gene</code> as the first column header.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>res_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(result_maine_21C_29C_ashr) <span class="sc">%&gt;%</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>   tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="st">"gene"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>Now we need to clean our data a bit. We will start by removing any rows (genes) missing adjusted p-values. This may remove rows because independent filtering or outlier handling can leave <code>padj</code> unavailable. The verified result excludes 272 such rows from the volcano and ontology universe while preserving them in the full exported tables.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>res_df <span class="ot">&lt;-</span> res_df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(padj))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">res_df</span> <span class="op">&lt;</span>- as.data.frame<span class="er">(</span><span class="ex">result_maine_21C_29C_ashr</span><span class="kw">)</span> <span class="ex">%</span><span class="op">&gt;</span>%</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>   <span class="ex">tibble::rownames_to_column</span><span class="er">(</span><span class="st">"gene"</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Now we need to clean our data a bit. We will start by removing any rows (genes) missing adjusted p-values. This should <strong>not</strong> remove any rows, but it is important to double check</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">res_df</span> <span class="op">&lt;</span>- res_df %<span class="op">&gt;</span>% filter<span class="er">(</span><span class="ex">!is.na</span><span class="er">(</span><span class="ex">padj</span><span class="kw">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now let’s define our significance thresholds! If a gene has a log2fold change of at least <code>1</code> and an adjusted p-value &lt; 0.05, it will be labeled “UP” regulated. If log2-fold change is less than <code>-1</code> and an adjusted p-value &lt; 0.05 then it will be labeled “DOWN” regulated. Otherwise, it is labeled as “NOT” having a difference.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>res_df <span class="ot">&lt;-</span> res_df <span class="sc">%&gt;%</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">diffexpressed =</span> <span class="fu">case_when</span>(</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  log2FoldChange <span class="sc">&gt;</span> <span class="dv">1</span> <span class="sc">&amp;</span> padj <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">~</span> <span class="st">"UP"</span>,</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  log2FoldChange <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">&amp;</span> padj <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">~</span> <span class="st">"DOWN"</span>,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"NOT"</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">res_df</span> <span class="op">&lt;</span>- res_df %<span class="op">&gt;</span>%</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">mutate</span><span class="er">(</span><span class="ex">diffexpressed</span> = case_when<span class="er">(</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">log2FoldChange</span> <span class="op">&gt;</span> 1 <span class="kw">&amp;</span> <span class="ex">padj</span> <span class="op">&lt;</span> 0.05 ~ <span class="st">"UP"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">log2FoldChange</span> <span class="op">&lt;</span> -1 <span class="kw">&amp;</span> <span class="ex">padj</span> <span class="op">&lt;</span> 0.05 ~ <span class="st">"DOWN"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">TRUE</span> ~ <span class="st">"NOT"</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="kw">))</span></span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span><span class="er">(</span><span class="ex">res_df</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now we can make the plot! This command is frustratingly big. I will do my best to explain what is going on! Check the comments that are in the same line as each command. In this large plotting command, we use <code>+</code> to add another step in preparing our figure!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(res_df, <span class="fu">aes</span>(<span class="at">x =</span> log2FoldChange, <span class="at">y =</span> <span class="sc">-</span><span class="fu">log10</span>(padj), <span class="at">color =</span> diffexpressed)) <span class="sc">+</span> <span class="co"># plots the points and colors them based on their "type" of expression</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="co"># defines the size and opacity (alpha) of the points. alpha is NOT the p-value</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"DOWN"</span> <span class="ot">=</span> <span class="st">"blue"</span>, <span class="st">"NOT"</span> <span class="ot">=</span> <span class="st">"grey"</span>, <span class="st">"UP"</span> <span class="ot">=</span> <span class="st">"red"</span>)) <span class="sc">+</span> <span class="co"># manually setting the colors for our DEGs</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> <span class="co"># makes the x-axis log2-fold change lines at x = -1 and x = 1</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="sc">-</span><span class="fu">log10</span>(<span class="fl">0.05</span>), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> <span class="co"># makes the y-axis adjusted p-value line</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="co"># keeps the plot less crowded</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"log2 Fold Change"</span>,</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"-log10 Adjusted p-value"</span>,</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Expression"</span>) <span class="co"># labeles the axes and legend</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ggplot</span><span class="er">(</span><span class="ex">res_df,</span> aes<span class="er">(</span><span class="ex">x</span> = log2FoldChange, y = <span class="at">-log10</span><span class="er">(</span><span class="ex">padj</span><span class="kw">)</span><span class="ex">,</span> color = diffexpressed<span class="kw">))</span> <span class="ex">+</span> <span class="co"># plots the points and colors them based on their "type" of expression</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">geom_point</span><span class="er">(</span><span class="ex">alpha</span> = 0.6, size = 1.5<span class="kw">)</span> <span class="ex">+</span> xlim<span class="er">(</span><span class="ex">-2,</span> 2<span class="kw">)</span> <span class="ex">+</span> <span class="co"># defines the size and opacity (alpha) of the points. alpha is NOT the p-value</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">scale_color_manual</span><span class="er">(</span><span class="ex">values</span> = c<span class="er">(</span><span class="st">"DOWN"</span> = <span class="st">"blue"</span>, <span class="st">"NOT"</span> = <span class="st">"grey"</span>, <span class="st">"UP"</span> = <span class="st">"red"</span><span class="kw">))</span> <span class="ex">+</span> <span class="co"># manually setting the colors for our DEGs</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">geom_vline</span><span class="er">(</span><span class="ex">xintercept</span> = c<span class="er">(</span><span class="ex">-1,</span> 1<span class="kw">)</span><span class="ex">,</span> linetype = <span class="st">"dashed"</span><span class="kw">)</span> <span class="ex">+</span> <span class="co"># makes the x-axis log2-fold change lines at x = -1 and x = 1</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">geom_hline</span><span class="er">(</span><span class="ex">yintercept</span> = <span class="at">-log10</span><span class="er">(</span><span class="ex">0.05</span><span class="kw">)</span><span class="ex">,</span> linetype = <span class="st">"dashed"</span><span class="kw">)</span> <span class="ex">+</span> <span class="co"># makes the y-axis adjusted p-value line</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal()</span> <span class="ex">+</span> <span class="co"># keeps the plot less crowded</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="ex">labs</span><span class="er">(</span><span class="ex">x</span> = <span class="st">"log2 Fold Change"</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>       <span class="ex">y</span> = <span class="st">"-log10 Adjusted p-value"</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>       <span class="ex">color</span> = <span class="st">"Expression"</span><span class="kw">)</span> <span class="co"># labeles the axes and legend</span></span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>It is always a fantastic idea to backup your comparisons and the normalized counts tables. This way it is easy to get to and reload instead of having to re-do the analyses each time you want to interact with your data.</p>
 <p>So let’s save those tables.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="fu">as.data.frame</span>(result_maine_21C_29C_ashr), <span class="st">"gene"</span>),</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>          <span class="fu">file.path</span>(dir, <span class="st">"Maine_21C_29C.DGE.csv"</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(normalized_counts, <span class="fu">file.path</span>(dir, <span class="st">"Dmel_NormCounts.DGE.csv"</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(dds, <span class="at">file =</span> <span class="fu">file.path</span>(dir, <span class="st">"Dmel.DDS.rda"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">write.csv</span><span class="er">(</span><span class="ex">result_maine_21C_29C_ashr,</span> file.path<span class="er">(</span><span class="fu">dir</span>, <span class="st">"Maine_21C_29C.DGE.csv"</span><span class="kw">)</span><span class="ex">,</span> row.names = FALSE<span class="kw">)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="ex">write.csv</span><span class="er">(</span><span class="ex">normalized_counts,</span> file.path<span class="er">(</span><span class="fu">dir</span>, <span class="st">"Dmel_NormCounts.DGE.csv"</span><span class="kw">)</span><span class="ex">,</span> row.names = FALSE<span class="kw">)</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="ex">save</span><span class="er">(</span><span class="ex">dds,</span> file = file.path<span class="er">(</span><span class="fu">dir</span>, <span class="st">"Dmel.DDS.rda"</span><span class="kw">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <hr>
 </section>
@@ -398,38 +402,38 @@ library(ashr)</code></pre>
 <li><p>We are exceedingly fortunate that we do not need to do any extra work to prepare GO annotations for Drosophila. Instead, the GO terms are already prepared and we just need to provide some details to <code>clusterProfiler</code> for our analyses.</p>
 <p>Let’s use <code>AnnotationHub</code> to find the data for Drosophila.</p>
 <p>First, we need to “initialize” <code>AnnotationHub</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>ah <span class="ot">&lt;-</span> <span class="fu">AnnotationHub</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ah</span> <span class="op">&lt;</span>- AnnotationHub<span class="er">(</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now we can search for Drosophila</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">query</span>(ah, <span class="fu">c</span>(<span class="st">"Drosophila melanogaster"</span>, <span class="st">"OrgDb"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">query</span><span class="er">(</span><span class="ex">ah,</span> c<span class="er">(</span><span class="st">"Drosophila melanogaster"</span><span class="ex">,</span> <span class="st">"OrgDb"</span><span class="kw">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You will notice that at the bottom of the output is the line: <code>retrieve record with 'object[["AH121952"]]'</code></p>
 <p><code>AH121952</code> is the <code>accession number</code> for Drosophila’s data!</p></li>
 <li><p>Grab the organism database using the given accession number</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>org_db <span class="ot">&lt;-</span> ah[[<span class="st">"AH121952"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">org_db</span> <span class="op">&lt;</span>- ah[<span class="pp">[</span><span class="st">"AH121952"</span><span class="pp">]</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Let’s make some smaller dataframes. One with <em><strong>all</strong> the DEGs, one with the </em><strong>up-regulated</strong>* DEGs, and a final one with the <strong>down-regulated</strong>* DEGs. Remember, this is only for ONE pairwise comparison, which in this case is Maine’s 29C versus 21C samples.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>sig_degs <span class="ot">&lt;-</span> res_df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(diffexpressed <span class="sc">!=</span> <span class="st">"NOT"</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>only_up_degs <span class="ot">&lt;-</span> res_df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(diffexpressed <span class="sc">==</span> <span class="st">"UP"</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>only_down_degs <span class="ot">&lt;-</span> res_df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(diffexpressed <span class="sc">==</span> <span class="st">"DOWN"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sig_degs</span> <span class="op">&lt;</span>- res_df %<span class="op">&gt;</span>% filter<span class="er">(</span><span class="ex">diffexpressed</span> != <span class="st">"NOT"</span><span class="kw">)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">only_up_degs</span> <span class="op">&lt;</span>- res_df %<span class="op">&gt;</span>% filter<span class="er">(</span><span class="ex">diffexpressed</span> == <span class="st">"UP"</span><span class="kw">)</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="ex">only_down_degs</span> <span class="op">&lt;</span>- res_df %<span class="op">&gt;</span>% filter<span class="er">(</span><span class="ex">diffexpressed</span> == <span class="st">"DOWN"</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>We truthfully, just need the gene names from each of these tables. However, if you recall from class, we need to know ALL the gene names too for our comparisons. This way we can determine if any given term is enriched relative to the “unvierse” of Drosophila’s genes and gene ontologies!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>all_gene_names <span class="ot">&lt;-</span> <span class="fu">c</span>(res_df<span class="sc">$</span>gene)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>sig_deg_names <span class="ot">&lt;-</span> <span class="fu">c</span>(sig_degs<span class="sc">$</span>gene)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>sig_up_names <span class="ot">&lt;-</span> <span class="fu">c</span>(only_up_degs<span class="sc">$</span>gene)</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>sig_down_names <span class="ot">&lt;-</span> <span class="fu">c</span>(only_down_degs<span class="sc">$</span>gene)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">all_gene_names</span> <span class="op">&lt;</span>- c<span class="er">(</span><span class="ex">res_df</span><span class="va">$gene</span><span class="kw">)</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sig_deg_names</span> <span class="op">&lt;</span>- c<span class="er">(</span><span class="ex">sig_degs</span><span class="va">$gene</span><span class="kw">)</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sig_up_names</span> <span class="op">&lt;</span>- c<span class="er">(</span><span class="ex">only_up_degs</span><span class="va">$gene</span><span class="kw">)</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="ex">sig_down_names</span> <span class="op">&lt;</span>- c<span class="er">(</span><span class="ex">only_down_degs</span><span class="va">$gene</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can see that I try to be NOT-creative with the naming. I recommend keeping it as straightforward as you can for yourself.</p></li>
 <li><p>While we created our database of gene names from the <code>GTF</code> file originally from NCBI’s database, the gene names are really from <code>FlyBase</code> This is a standalone database that hosts the most up to date fly-related datasets and has its own naming. In fact, our gene names all start with <code>Dmel_CG#####</code> and we need to trim off the <code>Dmel_</code> part. The rest are the same identifiers that <code>FlyBase</code> uses, which our organismal database is setup for too.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>clean_sig_deg_names <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(sig_deg_names, <span class="cf">function</span>(x) <span class="fu">gsub</span>(<span class="st">"Dmel_"</span>, <span class="st">""</span>, x)))</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>clean_uni_names <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(all_gene_names, <span class="cf">function</span>(x) <span class="fu">gsub</span>(<span class="st">"Dmel_"</span>, <span class="st">""</span>, x)))</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>clean_sig_up_names <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(sig_up_names, <span class="cf">function</span>(x) <span class="fu">gsub</span>(<span class="st">"Dmel_"</span>, <span class="st">""</span>, x)))</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>clean_sig_down_names <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(sig_down_names, <span class="cf">function</span>(x) <span class="fu">gsub</span>(<span class="st">"Dmel_"</span>, <span class="st">""</span>, x)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">clean_sig_deg_names</span> <span class="op">&lt;</span>- unlist<span class="er">(</span><span class="ex">lapply</span><span class="er">(</span><span class="ex">sig_deg_names,</span> function<span class="er">(</span><span class="ex">x</span><span class="kw">)</span> <span class="ex">gsub</span><span class="er">(</span><span class="st">"Dmel_"</span><span class="ex">,</span> <span class="st">""</span>, x<span class="kw">)))</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">clean_uni_names</span> <span class="op">&lt;</span>- unlist<span class="er">(</span><span class="ex">lapply</span><span class="er">(</span><span class="ex">all_gene_names,</span> function<span class="er">(</span><span class="ex">x</span><span class="kw">)</span> <span class="ex">gsub</span><span class="er">(</span><span class="st">"Dmel_"</span><span class="ex">,</span> <span class="st">""</span>, x<span class="kw">)))</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="ex">clean_sig_up_names</span> <span class="op">&lt;</span>- unlist<span class="er">(</span><span class="ex">lapply</span><span class="er">(</span><span class="ex">sig_up_names,</span> function<span class="er">(</span><span class="ex">x</span><span class="kw">)</span> <span class="ex">gsub</span><span class="er">(</span><span class="st">"Dmel_"</span><span class="ex">,</span> <span class="st">""</span>, x<span class="kw">)))</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="ex">clean_sig_down_names</span> <span class="op">&lt;</span>- unlist<span class="er">(</span><span class="ex">lapply</span><span class="er">(</span><span class="ex">sig_down_names,</span> function<span class="er">(</span><span class="ex">x</span><span class="kw">)</span> <span class="ex">gsub</span><span class="er">(</span><span class="st">"Dmel_"</span><span class="ex">,</span> <span class="st">""</span>, x<span class="kw">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Great! Our names for the genes are clean now! We can figure out the functional enrichment patterns in our dataset!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>ego <span class="ot">&lt;-</span> <span class="fu">enrichGO</span>(</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a> <span class="at">gene =</span> clean_sig_deg_names,</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a> <span class="at">universe =</span> clean_uni_names,</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a> <span class="at">OrgDb =</span> org_db,</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a> <span class="at">keyType =</span> <span class="st">"FLYBASECG"</span>, <span class="co"># adjust keyType based on your input IDs</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a> <span class="at">ont =</span> <span class="st">"BP"</span>, <span class="co"># BP: Biological Process, MF: Molecular Function, CC: Cellular Component, ALL: get all of them!</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a> <span class="at">pAdjustMethod =</span> <span class="st">"BH"</span>,</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a> <span class="at">qvalueCutoff =</span> <span class="fl">0.05</span>,</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a> <span class="at">readable =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ego</span> <span class="op">&lt;</span>- enrichGO<span class="er">(</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a> <span class="ex">gene</span> = clean_sig_deg_names,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a> <span class="ex">universe</span> = clean_uni_names,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a> <span class="ex">OrgDb</span> = org_db,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a> <span class="ex">keyType</span> = <span class="st">"FLYBASECG"</span>, <span class="co"># adjust keyType based on your input IDs</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a> <span class="ex">ont</span> = <span class="st">"BP"</span>, <span class="co"># BP: Biological Process, MF: Molecular Function, CC: Cellular Component, ALL: get all of them!</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a> <span class="ex">pAdjustMethod</span> = <span class="st">"BH"</span>,</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a> <span class="ex">qvalueCutoff</span> = 0.05,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a> <span class="ex">readable</span> = TRUE<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Again, there is a lot in this command and it’s important to break it down.</p>
 <ul>
 <li><code>gene =</code>: this is your set of “clean” query genes. This can be JUST the <code>up-regulated</code> genes or all the deg genes.</li>
@@ -442,47 +446,58 @@ library(ashr)</code></pre>
 <li><code>readable = TRUE</code>: make the outputs readable!</li>
 </ul></li>
 <li><p>Let’s make the dotplot to check out the enrichment!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(ego, <span class="at">showCategory=</span><span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dotplot</span><span class="er">(</span><span class="ex">ego,</span> showCategory=50<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Let’s stop for a moment. This plot is showing us the GO terms enriched in our differential gene expression data. They are NOT showing us those that are specifically up-regulated or down-regulated.</p>
 <p>Repeat <code>Steps 8 &amp; 9</code>, with the significantly up-regulated and down-regulated gene sets and see what you get!</p>
 <p>I recommend updating the <code>ego</code> variable to something specific to the up/down regulated genes. I like to use: <code>sig_up_ego</code> and <code>sig_down_ego</code>, so I can quickly call on these plots without having to run any additional analyses.</p>
-<p>I find these fascinating!</p>
-<pre class="sourceCode r"><code>sig_up_ego &lt;- enrichGO(gene = clean_sig_up_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)
-dotplot(sig_up_ego, showCategory = 50)
-sig_down_ego &lt;- enrichGO(gene = clean_sig_down_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)
-dotplot(sig_down_ego, showCategory = 50)</code></pre></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>sig_up_ego <span class="ot">&lt;-</span> <span class="fu">enrichGO</span>(<span class="at">gene =</span> clean_sig_up_names, <span class="at">universe =</span> clean_uni_names,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">OrgDb =</span> org_db, <span class="at">keyType =</span> <span class="st">"FLYBASECG"</span>, <span class="at">ont =</span> <span class="st">"BP"</span>,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">pAdjustMethod =</span> <span class="st">"BH"</span>, <span class="at">qvalueCutoff =</span> <span class="fl">0.05</span>, <span class="at">readable =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(sig_up_ego, <span class="at">showCategory =</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>sig_down_ego <span class="ot">&lt;-</span> <span class="fu">enrichGO</span>(<span class="at">gene =</span> clean_sig_down_names, <span class="at">universe =</span> clean_uni_names,</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">OrgDb =</span> org_db, <span class="at">keyType =</span> <span class="st">"FLYBASECG"</span>, <span class="at">ont =</span> <span class="st">"BP"</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">pAdjustMethod =</span> <span class="st">"BH"</span>, <span class="at">qvalueCutoff =</span> <span class="fl">0.05</span>, <span class="at">readable =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(sig_down_ego, <span class="at">showCategory =</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>I find these fascinating!</p></li>
 <li><p>Before we move on, you can save the results for ALL of these data.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>goa_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(ego)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>up_goa_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(sig_up_ego)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>down_goa_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(sig_down_ego)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(goa_summary, <span class="fu">file.path</span>(dir, <span class="st">"Maine_21C_29C.All_DEGs.GOEnrichment.csv"</span>))</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(up_goa_summary, <span class="fu">file.path</span>(dir, <span class="st">"Maine_21C_29C.UpReg_DEGs.GOEnrichment.csv"</span>))</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(down_goa_summary, <span class="fu">file.path</span>(dir, <span class="st">"Maine_21C_29C.DownReg_DEGs.GOEnrichment.csv"</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">goa_summary</span> <span class="op">&lt;</span>- data.frame<span class="er">(</span><span class="ex">ego</span><span class="kw">)</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">up_goa_summary</span> <span class="op">&lt;</span>- data.frame<span class="er">(</span><span class="ex">sig_up_ego</span><span class="kw">)</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="ex">down_goa_summary</span> <span class="op">&lt;</span>- data.frame<span class="er">(</span><span class="ex">sig_down_ego</span><span class="kw">)</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="ex">write.csv</span><span class="er">(</span><span class="ex">goa_summary,</span> file.path<span class="er">(</span><span class="fu">dir</span>, <span class="st">"Maine_21C_29C.All_DEGs.GOEnrichment.csv"</span><span class="kw">))</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="ex">write.csv</span><span class="er">(</span><span class="ex">up_goa_summary,</span> file.path<span class="er">(</span><span class="fu">dir</span>, <span class="st">"Maine_21C_29C.UpReg_DEGs.GOEnrichment.csv"</span><span class="kw">))</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="ex">write.csv</span><span class="er">(</span><span class="ex">up_goa_summary,</span> file.path<span class="er">(</span><span class="fu">dir</span>, <span class="st">"Maine_21C_29C.DownReg_DEGs.GOEnrichment.csv"</span><span class="kw">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Lastly, the final plot we are going to make is a bit weird. It is a network plot, but instead of showing interactions, it makes networks of genes with similar “functions” based on GO-term similarity. I think they look really interesting and <strong><em>can</em></strong> be informative (they are not always helpful).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>ego_sim <span class="ot">&lt;-</span> enrichplot<span class="sc">::</span><span class="fu">pairwise_termsim</span>(ego)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">emapplot</span>(ego_sim, <span class="at">showCategory =</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>When looking at these terms, it is not very clear how they correspond to heat stress. It may be that exploring the enrichment at the level of “Biological Process” is too broad. You should explore the enrichment with another GO term “level”</p></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ego_sim</span> <span class="op">&lt;</span>- enrichplot::pairwise_termsim<span class="er">(</span><span class="ex">ego</span><span class="kw">)</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="ex">emapplot</span><span class="er">(</span><span class="ex">ego_sim,</span> showCategory = 50<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When looking at these terms, it is not very clear how they correspond to heat stress. It may be that exploring the enrichment at the level of “Biological Process” is too broad. You should explore the enrichment with another GO term “level”</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>ego_mf <span class="ot">&lt;-</span> <span class="fu">enrichGO</span>(<span class="at">gene =</span> clean_sig_deg_names, <span class="at">universe =</span> clean_uni_names,</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">OrgDb =</span> org_db, <span class="at">keyType =</span> <span class="st">"FLYBASECG"</span>, <span class="at">ont =</span> <span class="st">"MF"</span>,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">pAdjustMethod =</span> <span class="st">"BH"</span>, <span class="at">qvalueCutoff =</span> <span class="fl">0.05</span>, <span class="at">readable =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(ego_mf, <span class="at">showCategory =</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>And that’s it! We will talk about natural follow up steps that are online in the lab itself. It is critical to mention that you should use these guided labs as an <strong>outline</strong> of how to do differential gene expression analyses. There are so many other considerations outside the scope of this lab to consider, but the goal is to “break through” that initial barrier! As someone that loves biochemistry, I like to think of the class as giving you the “activation energy” to catalyze your own learning :)</p></li>
 </ol>
-<p>And that’s it! We will talk about natural follow up steps that are online in the lab itself. It is critical to mention that you should use these guided labs as an <strong>outline</strong> of how to do differential gene expression analyses. There are so many other considerations outside the scope of this lab to consider, but the goal is to “break through” that initial barrier! As someone that loves biochemistry, I like to think of the class as giving you the “activation energy” to catalyze your own learning :)</p>
 <hr>
 </section>
 <section id="other-cool-visualizations-played-with-too-late-on-sunday-to-break-down" class="level2">
 <h2 class="anchored" data-anchor-id="other-cool-visualizations-played-with-too-late-on-sunday-to-break-down">Other cool visualizations (played with too late on Sunday to break down)</h2>
 <ol type="1">
 <li><p>Re-run the <code>enrichGO</code> for your up-regulated genes (<code>sig_up_ego</code>), with <code>ont = ALL</code></p>
-<pre class="sourceCode r"><code>sig_up_ego &lt;- enrichGO(gene = clean_sig_up_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "ALL", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)</code></pre></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>sig_up_ego <span class="ot">&lt;-</span> <span class="fu">enrichGO</span>(<span class="at">gene =</span> clean_sig_up_names, <span class="at">universe =</span> clean_uni_names,</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">OrgDb =</span> org_db, <span class="at">keyType =</span> <span class="st">"FLYBASECG"</span>, <span class="at">ont =</span> <span class="st">"ALL"</span>,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">pAdjustMethod =</span> <span class="st">"BH"</span>, <span class="at">qvalueCutoff =</span> <span class="fl">0.05</span>, <span class="at">readable =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(sig_up_ego, <span class="at">showCategory =</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Then run the following command:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p_facet <span class="ot">&lt;-</span> <span class="fu">barplot</span>(</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  sig_up_ego,</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">"Count"</span>,</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">showCategory =</span> <span class="dv">15</span>,</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">split =</span> <span class="st">"ONTOLOGY"</span>) <span class="sc">+</span></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">fill =</span> ONTOLOGY) <span class="sc">+</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>) <span class="sc">+</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  enrichplot<span class="sc">::</span><span class="fu">autofacet</span>(<span class="at">by =</span> <span class="st">"row"</span>, <span class="at">scales =</span> <span class="st">"free"</span>)</span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>p_facet <span class="sc">+</span> <span class="fu">scale_y_discrete</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">p_facet</span> <span class="op">&lt;</span>- barplot<span class="er">(</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">sig_up_ego,</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">x</span> = <span class="st">"Count"</span>,</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">showCategory</span> = 15,</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">split</span> = <span class="st">"ONTOLOGY"</span><span class="kw">)</span> <span class="ex">+</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="ex">aes</span><span class="er">(</span><span class="ex">fill</span> = ONTOLOGY<span class="kw">)</span> <span class="ex">+</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="ex">scale_fill_brewer</span><span class="er">(</span><span class="ex">palette</span> = <span class="st">"Set2"</span><span class="kw">)</span> <span class="ex">+</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="ex">enrichplot::autofacet</span><span class="er">(</span><span class="ex">by</span> = <span class="st">"row"</span>, scales = <span class="st">"free"</span><span class="kw">)</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a><span class="ex">p_facet</span> + scale_y_discrete<span class="er">(</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <hr>
 </section>
@@ -493,17 +508,151 @@ dotplot(sig_down_ego, showCategory = 50)</code></pre></li>
 <p>This is for your reference in the future, so you don’t have to slog through all the work above! Also, what a great way to practice this week :)</p>
 <p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
 <p>With the packages installed, you will not need to run the installation a second time!</p>
-<pre class="sourceCode r"><code>dds$group &lt;- relevel(dds$group, ref = "Maine_21C")
-dds &lt;- DESeq(dds)
-result_maine_21C_29C_ashr &lt;- lfcShrink(dds, contrast = c("group", "Maine_29C", "Maine_21C"), type = "ashr", alpha = 0.05)
-res_df &lt;- as.data.frame(result_maine_21C_29C_ashr) %&gt;% tibble::rownames_to_column("gene")
-res_df &lt;- res_df %&gt;% filter(!is.na(padj))
-res_df &lt;- res_df %&gt;% mutate(diffexpressed = case_when(
-  log2FoldChange &gt; 1 &amp; padj &lt; 0.05 ~ "UP",
-  log2FoldChange &lt; -1 &amp; padj &lt; 0.05 ~ "DOWN",
-  TRUE ~ "NOT"
-))</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(normalized_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>gene</th>
+<th>Maine_21C_1</th>
+<th>Maine_21C_2</th>
+<th>Maine_21C_3</th>
+<th>Maine_29C_1</th>
+<th>Maine_29C_2</th>
+<th>Maine_29C_3</th>
+<th>Panama_21C_1</th>
+<th>Panama_21C_2</th>
+<th>Panama_21C_3</th>
+<th>Panama_29C_1</th>
+<th>Panama_29C_2</th>
+<th>Panama_29C_3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dmel_CG10000</td>
+<td>30.7</td>
+<td>47.5</td>
+<td>34.5</td>
+<td>23.9</td>
+<td>30.5</td>
+<td>36.9</td>
+<td>40.3</td>
+<td>30.2</td>
+<td>34.3</td>
+<td>57.8</td>
+<td>50.6</td>
+<td>37.9</td>
+</tr>
+<tr class="even">
+<td>Dmel_CG10001</td>
+<td>165.4</td>
+<td>187.1</td>
+<td>165.2</td>
+<td>195.6</td>
+<td>178.4</td>
+<td>159.1</td>
+<td>194.3</td>
+<td>163.2</td>
+<td>158.1</td>
+<td>184.9</td>
+<td>192.3</td>
+<td>205.6</td>
+</tr>
+<tr class="odd">
+<td>Dmel_CG10002</td>
+<td>1466.1</td>
+<td>1355.5</td>
+<td>1269.1</td>
+<td>1637.5</td>
+<td>1409.8</td>
+<td>1456.0</td>
+<td>1469.1</td>
+<td>1162.3</td>
+<td>1159.5</td>
+<td>1318.0</td>
+<td>1373.3</td>
+<td>1320.3</td>
+</tr>
+<tr class="even">
+<td>Dmel_CG10005</td>
+<td>36.9</td>
+<td>25.5</td>
+<td>25.2</td>
+<td>18.1</td>
+<td>14.7</td>
+<td>15.1</td>
+<td>29.2</td>
+<td>21.7</td>
+<td>28.3</td>
+<td>21.4</td>
+<td>20.3</td>
+<td>21.2</td>
+</tr>
+<tr class="odd">
+<td>Dmel_CG10006</td>
+<td>595.8</td>
+<td>529.1</td>
+<td>603.0</td>
+<td>403.2</td>
+<td>410.4</td>
+<td>470.9</td>
+<td>564.9</td>
+<td>507.6</td>
+<td>475.2</td>
+<td>519.4</td>
+<td>449.3</td>
+<td>370.3</td>
+</tr>
+<tr class="even">
+<td>Dmel_CG10007</td>
+<td>1024.8</td>
+<td>907.3</td>
+<td>985.8</td>
+<td>1017.9</td>
+<td>1075.3</td>
+<td>1147.1</td>
+<td>1020.0</td>
+<td>978.8</td>
+<td>1067.1</td>
+<td>1123.3</td>
+<td>1071.7</td>
+<td>950.4</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../media/dmel_normalized_heatmap.png" class="img-fluid figure-img"></p>
+<figcaption>Heatmap of normalized counts</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../media/dmel_maine_volcano.png" class="img-fluid figure-img"></p>
+<figcaption>Maine 29C versus 21C</figcaption>
+</figure>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(ego, <span class="at">showCategory =</span> <span class="dv">50</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(down_goa_summary, <span class="fu">file.path</span>(dir, <span class="st">"Maine_21C_29C.DownReg_DEGs.GOEnrichment.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+
 </section>
+
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

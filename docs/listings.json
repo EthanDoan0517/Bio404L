@@ -1,5 +1,17 @@
 [
   {
+    "listing": "/reading-notes/index.html",
+    "items": [
+      "/reading-notes/demopaper1.html"
+    ]
+  },
+  {
+    "listing": "/projects/Semester-Project/index.html",
+    "items": [
+      "/projects/Semester-Project/idea-note1.html"
+    ]
+  },
+  {
     "listing": "/guided-labs/index.html",
     "items": [
       "/guided-labs/access-setup-hpc.html",
@@ -8,19 +20,6 @@
       "/guided-labs/txpt-quantification.html",
       "/guided-labs/connecting-with-github.html",
       "/guided-labs/sra-fastqc-trim.html"
-    ]
-  },
-  {
-    "listing": "/projects/Semester-Project/index.html",
-    "items": [
-      "/reading-notes/demopaper1.html",
-      "/projects/Semester-Project/idea-note1.html"
-    ]
-  },
-  {
-    "listing": "/reading-notes/index.html",
-    "items": [
-      "/reading-notes/demopaper1.html"
     ]
   },
   {

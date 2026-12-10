@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-09-09">
 <meta name="keywords" content="sra, fastq, trimming, downloading, hpc">
 
-<title>Working with SRA Data – Ethan Doan’s Lab Notebook</title>
+<title>Working with SRA Data – My lab notebook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Ethan Doan’s Lab Notebook</span>
+    <span class="navbar-title">My lab notebook</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -250,12 +250,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="downloading-inspecting-and-trimming-sra-datasets" class="level3">
 <h3 class="anchored" data-anchor-id="downloading-inspecting-and-trimming-sra-datasets">Downloading, inspecting, and trimming SRA datasets</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Logging on to the HPC!</label></li>
-<li><label><input type="checkbox" checked="">Making a job submission script</label></li>
-<li><label><input type="checkbox" checked="">Downloading SRA datasets</label></li>
-<li><label><input type="checkbox" checked="">Running QC analyses</label></li>
-<li><label><input type="checkbox" checked="">Trimming the reads</label></li>
-<li><label><input type="checkbox" checked="">Checking the QC of the trimmed reads!</label></li>
+<li><label><input type="checkbox">Logging on to the HPC!</label></li>
+<li><label><input type="checkbox">Making a job submission script</label></li>
+<li><label><input type="checkbox">Downloading SRA datasets</label></li>
+<li><label><input type="checkbox">Running QC analyses</label></li>
+<li><label><input type="checkbox">Trimming the reads</label></li>
+<li><label><input type="checkbox">Checking the QC of the trimmed reads!</label></li>
 </ul>
 </section>
 <section id="before-we-get-started" class="level2">
@@ -429,9 +429,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ../Slurm_Scripts/prep_conda_env.sh ../Slurm_Scripts/sra_fastq_dump.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Make some extra edits to this file!</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">update the <code>job-name</code></label></li>
-<li><label><input type="checkbox" checked="">update the <code>--ntasks</code> value to <code>8</code></label></li>
-<li><label><input type="checkbox" checked="">delete the old command</label></li>
+<li><label><input type="checkbox">update the <code>job-name</code></label></li>
+<li><label><input type="checkbox">update the <code>--ntasks</code> value to <code>8</code></label></li>
+<li><label><input type="checkbox">delete the old command</label></li>
 </ul></li>
 <li><p>Now we will add the command to run <code>parallel-fastq-dump</code></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">parallel-fastq-dump</span> <span class="at">--split-files</span> <span class="dt">\</span></span>
@@ -603,16 +603,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Run your <code>fastq_trim.sh</code> script</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> ../Slurm_Scripts/sra_fastq_trim.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Remember your cleaning commands!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Only after verifying successful processing and saving needed logs.</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> slurm-<span class="pp">*</span>.out <span class="pp">*</span>.json</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-i</span> slurm-<span class="pp">*</span>.out <span class="pp">*</span>.json</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove this sample's intermediates only after verifying trimmed outputs.</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-ri</span> SRR1576457 Dmel_Maine_21C_Rep1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> slurm-<span class="pp">*</span>.out <span class="pp">*</span>.json</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-i</span> slurm-<span class="pp">*</span>.out <span class="pp">*</span>.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
-<p>My processing order is <code>prefetch</code> → <code>parallel-fastq-dump</code> → <code>fastp</code> → inspect the QC report → Salmon quantification. Match every accession to <code>DGE.Drosophila.Metadata.csv</code>. A finished job alone is insufficient: check nonempty paired outputs, retained-read counts, and logs before removing intermediates.</p>
-
-
+<p>Make a small reference guide of steps for yourself down here!</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> ../Slurm_Scripts/sra_download.sh</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># After the download finishes:</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> ../Slurm_Scripts/sra_fastq_dump.sh</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="co"># After unpacking finishes:</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> ../Slurm_Scripts/sra_fastq_trim.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
