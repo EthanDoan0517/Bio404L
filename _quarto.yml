@@ -1,34 +1,6 @@
 project:
   type: website
   output-dir: docs
-  post-render: _scripts/search-titles.py
-  resources:
-    - "projects/Semester-Project/scripts/cacao-guided-chunks.R"
-    - "projects/Semester-Project/scripts/Cacao-PCA-group-panel.qmd.txt"
-    - "projects/Semester-Project/scripts/cacao-poster-correlation.R"
-    - "projects/Semester-Project/scripts/cacao-poster-follow-up.R"
-    - "projects/Semester-Project/scripts/cacao-poster-go.R"
-    - "projects/Semester-Project/scripts/Cacao-titled-figures.qmd.txt"
-    - "projects/Semester-Project/scripts/index.sbatch"
-    - "projects/Semester-Project/scripts/prep-and-quant.sh"
-    - "projects/Semester-Project/scripts/prepare_reference.py"
-    - "projects/Semester-Project/scripts/qmd-inputs.R"
-    - "projects/Semester-Project/scripts/r-setup.sh"
-    - "projects/Semester-Project/scripts/run-qmd.sbatch"
-    - "projects/Semester-Project/scripts/verify-reference.py"
-    - "projects/Semester-Project/records/Bora-qmd-731951.txt"
-    - "projects/Semester-Project/records/Cacao-All-GO-BP-QMD.csv"
-    - "projects/Semester-Project/records/Cultivated-vs-Wild-ashr-QMD.csv.gz"
-    - "projects/Semester-Project/records/Cultivated-vs-Wild-DESeq2-QMD.csv.gz"
-    - "projects/Semester-Project/records/QMD-PCA-coordinates.csv"
-    - "projects/Semester-Project/records/QMD-PCA-variance.csv"
-    - "projects/Semester-Project/records/salmon-estimates.zip"
-    - "projects/Semester-Project/records/samples.csv"
-    - "projects/Semester-Project/figures/02a-Cacao-MA-unshrunken-QMD.png"
-    - "projects/Semester-Project/figures/02b-Cacao-MA-apeglm-QMD.png"
-    - "projects/Semester-Project/figures/05-Cacao-GO-BP-QMD.png"
-    - "projects/Semester-Project/figures/Cacao-PCA-Group.svg"
-    - "projects/Semester-Project/README.md"
 
 website:
   title: "Ethan Doan’s Lab Notebook"

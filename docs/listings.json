@@ -11,6 +11,13 @@
     ]
   },
   {
+    "listing": "/projects/Semester-Project/index.html",
+    "items": [
+      "/reading-notes/demopaper1.html",
+      "/projects/Semester-Project/idea-note1.html"
+    ]
+  },
+  {
     "listing": "/reading-notes/index.html",
     "items": [
       "/reading-notes/demopaper1.html"
@@ -19,16 +26,7 @@
   {
     "listing": "/weekly-notes/index.html",
     "items": [
-      "/weekly-notes/lab-catch-up-2026-11-02.html",
-      "/weekly-notes/lab-completion-audit.html",
       "/weekly-notes/week-of-2026-08-31.html"
-    ]
-  },
-  {
-    "listing": "/projects/Semester-Project/index.html",
-    "items": [
-      "/reading-notes/demopaper1.html",
-      "/projects/Semester-Project/idea-note1.html"
     ]
   }
 ]

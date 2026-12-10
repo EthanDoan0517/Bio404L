@@ -95,7 +95,7 @@ The root directory serves as the top-level directory, and all other directories 
 3.	Keep this structure in mind when you’re navigating through directories, especially once we start up/downloading data to your personal computers.
 4.	If you ever get confused where you are you can return to the home directory using `cd`
 
-## Connecting to `hpc.example.edu`
+## Connecting to `bora.sciclone.wm.edu`
 
 For both PCs and Macs, I recommend using the terminal to access SciClone.
 
@@ -104,9 +104,9 @@ For both PCs and Macs, I recommend using the terminal to access SciClone.
 2. Connect to the remote server using `ssh` with your username:
 
    ::: {.callout-note title="SSH into Bora"}
-   My W&M username is `YOUR_USERNAME`.
+   My W&M username is `etdoan`.
    ```bash
-   ssh YOUR_USERNAME@hpc.example.edu
+   ssh etdoan@bora.sciclone.wm.edu
    ```
    :::
 
@@ -365,7 +365,7 @@ In it we will install several pieces of software:
     installed!
 
 13. To exit the HPC, simply press `ctl`+`d` at the same time!
-    You should see something like: `Connection to hpc.example.edu closed.`
+    You should see something like: `Connection to bora.sciclone.wm.edu closed.`
 
 Disconnecting from the HPC is safe to do any time that a job is running or queued!
 
@@ -390,7 +390,7 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 
 1. Use `ssh` to log onto `bora`
    ```bash
-   ssh YOUR_USERNAME@hpc.example.edu
+   ssh etdoan@bora.sciclone.wm.edu
    ```
 
 2. Move into your Biol404L directory
@@ -408,12 +408,3 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
    module load miniforge3/24.9.2-0
    conda activate sra_prep
    ```
-
-
-Completion verified on October 5, 2026; see the [HPC product audit](../weekly-notes/lab-completion-audit.qmd). Checkmarks record current verified completion, not the date each task originally occurred.
-
-## Cacao project connection record
-
-On November 30, Ethan connected to Bora from Windows using the Cloudflare VPN. The remote prompt displayed `[bora]`. The cacao index file he located was `~/scr10/YOUR_LAB_FOLDER/CHOCOLATE_2026-11-09/reference/cacao_index/index.ssi`. The saved file and build log identify the project directory for the next session. [Project record](../projects/Semester-Project/index.qmd)
-
-*November 30 project record organized with AI assistance from Ethan’s files and reported output.*

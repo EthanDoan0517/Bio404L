@@ -12,7 +12,7 @@ keywords:
 # Goals of the lab overall
 
 The skills acquired in this lab class are crucial for bioinformatic tasks using molecular data, such as data analysis, scripting,
-and working in high-performance computing (HPC) environments. My hope is that you donâ€™t just type the commands into the terminal and
+and working in high-performance computing (HPC) environments. My hope is that you don’t just type the commands into the terminal and
 move on -- I would like you to ***think*** about what these commands are doing and start imagining how they could be useful in analyzing your own data.
 
 ## For your success in the lab
@@ -78,7 +78,7 @@ manipulation to prepare everything.
 
 5. Move into the `transcript_quantification` folder
    ```bash
-   cd ~/scr10/YOUR_LAB_FOLDER/transcript_quantification
+   cd ~/scr10/Biol404L/transcript_quantification
    ```
 
 6. Use `pwd` to view the `PATH` to this folder. Make sure to copy this path!
@@ -88,7 +88,7 @@ to the `transcript_quantification`.
    ```bash
    # Local Git Bash: course files found on this computer.
    cd ~/Desktop/Guided_DGE_Data/Guided_DGE_Data
-   scp Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/
+   scp Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/
    ```
 
    `scp` works by moving files **from** a location **to** another location.
@@ -250,8 +250,8 @@ the trimmed reads in the script. Especially, as you should be working in your
    salmon quant \
         -i dmel_index \
         -l A \
-        -1 ~/scr10/YOUR_LAB_FOLDER/raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz \
-        -2 ~/scr10/YOUR_LAB_FOLDER/raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz \
+        -1 ~/scr10/Biol404L/raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz \
+        -2 ~/scr10/Biol404L/raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz \
         -p 8 \
         -o Salmon_Quant/Dmel_Maine_21C_Rep1_Quant
    ```
@@ -307,14 +307,14 @@ to the `Salmon_Quant` folder on the HPC.
    In your **local** terminal, use `scp` to download the data.
 
    ```bash
-   scp -r "YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*" .
+   scp -r "etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/Salmon_Quant/Dmel*" .
    ```
 
    ::: {.callout-tip title="For Mac Users" collapse="true"}
    Sometimes the terminal hates the `wildcard` character, `*`. To force it to use
    it in a way that makes sense, you just need to slightly adjust the `scp` command
    ```bash
-   scp -r "YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*" .
+   scp -r "etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/Salmon_Quant/Dmel*" .
    ```
    :::
 
@@ -331,12 +331,12 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 
 1. Log onto the HPC
    ```bash
-   ssh YOUR_USERNAME@hpc.example.edu
+   ssh etdoan@bora.sciclone.wm.edu
    ```
 
 2. Move into your `transcript_quantification` folder on the HPC
    ```bash
-   cd ~/scr10/YOUR_LAB_FOLDER/transcript_quantification
+   cd ~/scr10/Biol404L/transcript_quantification
    ```
 
 3. In a new terminal, copy files for today's lab to the `transcript_quantification`
@@ -344,7 +344,7 @@ folder on the HPC
    ```bash
    # Local Git Bash: course files found on this computer.
    cd ~/Desktop/Guided_DGE_Data/Guided_DGE_Data
-   scp Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/
+   scp Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/
    ```
 
 4. Prepare the `Salmon` index files! -- ONLY NEEDS TO BE DONE ONE TIME!
@@ -392,12 +392,5 @@ folder on the HPC
 7. Download all the outputs from the `Salmon_Quant` folder on the HPC to the
 `quant_data` on your computer
    ```bash
-   scp -r "YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*" .
+   scp -r "etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/Salmon_Quant/Dmel*" .
    ```
-
-
-Completion verified on October 5, 2026; see the [HPC product audit](../weekly-notes/lab-completion-audit.qmd). Checkmarks record current verified completion, not the date each task originally occurred.
-
-## Cacao reference index and quantification status
-
-The November 9 Bora job recorded a completed Salmon index. All 20 full sample folders now contain a verified `quant.sf`. The [project workflow](../projects/Semester-Project/workflow.qmd) links the accession sheet, full quantifications and index log.

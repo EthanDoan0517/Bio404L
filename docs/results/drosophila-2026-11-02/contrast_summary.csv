@@ -1,5 +1,0 @@
-"comparison","denominator","numerator","genes","padj_available","FDR_below_0.05","UP","DOWN","missing_padj"
-"Maine_29C_vs_21C","Maine_21C","Maine_29C",13358,13086,1293,50,49,272
-"Panama_29C_vs_21C","Panama_21C","Panama_29C",13358,13086,2533,58,164,272
-"Panama_vs_Maine_21C","Maine_21C","Panama_21C",13358,13086,376,12,13,272
-"Panama_vs_Maine_29C","Maine_29C","Panama_29C",13358,13086,725,10,18,272

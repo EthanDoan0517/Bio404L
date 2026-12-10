@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.36">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Reading notes – Ethan Doan’s Lab Notebook</title>
+<title>Reading notes – My lab notebook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -41,10 +41,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-68455e2b822b1f8d9369a2427fe8f8b1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1dd488aeb00c2438f5d0eb1cc7c63bb5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -143,7 +145,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Ethan Doan’s Lab Notebook</span>
+    <span class="navbar-title">My lab notebook</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -212,7 +214,7 @@ window.Quarto = {
 
 
 <p>The function <code>quartoutils::make_reading_notes()</code> makes it easy to create and edit a file to jot down reading notes.<br>
-Specifically, this function creates a new file in the <code>reading-notes</code> subdirectory of the root, using the file name provided through an argument. If such a file already exists, this function quits with an error. The file also automatically gets added to a table of all such files, which is accessible from the “Reading Notes” landing page of the website. This file is also added to the “reading notes” section of each project landing page.</p>
+Specifically, this function creates a new file in the <code>reading-notes</code> subdirectory of the root, using the file name provided through an argument. If such a file already exists, this function quits with an error. The file also automatically gets added to a table of all such files, which is accessible from the “Reading Notes” landing page of the website. This file is also added to the “reading notes” section of each project landing page; this functionality is demonstrated in the video below.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -225,7 +227,7 @@ Specifically, this function creates a new file in the <code>reading-notes</code>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The instructor’s starter page names <code>reading-notes-video.mp4</code>. That file was absent from the starter archive, the separate Blackboard media archive and the GitHub source. The <a href="../weekly-notes/index.html">weekly notes tutorial</a> is available.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="../media/reading-notes-video.mp4"></video></div>
 </div>
 </div>
 </div>
@@ -281,18 +283,18 @@ keywords
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-listing-file-modified-sort="1796870390497" data-listing-reading-time-sort="1" data-listing-word-count-sort="26" data-listing-title-sort="Reading notes — awaiting paper selection" data-listing-filename-sort="demopaper1.qmd">
+<tr data-index="0" data-listing-file-modified-sort="1787840802000" data-listing-reading-time-sort="1" data-listing-word-count-sort="4" data-listing-title-sort="Demo paper title" data-listing-filename-sort="demopaper1.qmd">
 <td>
-<a href="../reading-notes/demopaper1.html" class="title listing-title">Reading notes — awaiting paper selection</a>
+<a href="../reading-notes/demopaper1.html" class="title listing-title">Demo paper title</a>
 </td>
 <td>
-<span class="listing-author">Ethan Doan</span>
+<span class="listing-author">Demo Author</span>
 </td>
 <td>
-<span class="listing-year">&nbsp;</span>
+<span class="listing-year">2020</span>
 </td>
 <td>
-<span class="listing-projects">Semester-Project</span>
+<span class="listing-projects">project-1</span>
 </td>
 <td>
 <span class="listing-keywords">&nbsp;</span>
@@ -705,6 +707,7 @@ keywords
   });
   </script>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
 
 
 

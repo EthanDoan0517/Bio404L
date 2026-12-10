@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#overview-of-the-unix-operating-system-and-directory-structure" id="toc-overview-of-the-unix-operating-system-and-directory-structure" class="nav-link" data-scroll-target="#overview-of-the-unix-operating-system-and-directory-structure">Overview of the UNIX operating system and directory structure</a></li>
   </ul></li>
-  <li><a href="#connecting-to-hpc.example.edu" id="toc-connecting-to-hpc.example.edu" class="nav-link" data-scroll-target="#connecting-to-hpc.example.edu">Connecting to <code>hpc.example.edu</code></a></li>
+  <li><a href="#connecting-to-bora.sciclone.wm.edu" id="toc-connecting-to-bora.sciclone.wm.edu" class="nav-link" data-scroll-target="#connecting-to-bora.sciclone.wm.edu">Connecting to <code>bora.sciclone.wm.edu</code></a></li>
   <li><a href="#hpc-navigation" id="toc-hpc-navigation" class="nav-link" data-scroll-target="#hpc-navigation">HPC Navigation</a></li>
   <li><a href="#dealing-with-containers" id="toc-dealing-with-containers" class="nav-link" data-scroll-target="#dealing-with-containers">Dealing with Containers</a>
   <ul class="collapse">
@@ -193,10 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#making-our-first-job-submission-script" id="toc-making-our-first-job-submission-script" class="nav-link" data-scroll-target="#making-our-first-job-submission-script">Making our first job-submission-script</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a>
-  <ul class="collapse">
-  <li><a href="#cacao-project-connection-record" id="toc-cacao-project-connection-record" class="nav-link" data-scroll-target="#cacao-project-connection-record">Cacao project connection record</a></li>
-  </ul></li>
+  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a></li>
   </ul>
 </nav>
     </div>
@@ -331,8 +328,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 </section>
 </section>
-<section id="connecting-to-hpc.example.edu" class="level2">
-<h2 class="anchored" data-anchor-id="connecting-to-hpc.example.edu">Connecting to <code>hpc.example.edu</code></h2>
+<section id="connecting-to-bora.sciclone.wm.edu" class="level2">
+<h2 class="anchored" data-anchor-id="connecting-to-bora.sciclone.wm.edu">Connecting to <code>bora.sciclone.wm.edu</code></h2>
 <p>For both PCs and Macs, I recommend using the terminal to access SciClone.</p>
 <ol type="1">
 <li><p>Open the Terminal software</p></li>
@@ -347,8 +344,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>My W&amp;M username is <code>YOUR_USERNAME</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>My W&amp;M username is <code>etdoan</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <p>When you connect, you will be sitting in your <code>home directory</code> on the HPC!</p></li>
@@ -620,7 +617,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Look at the <code>fastp</code> help message and all its options (so many)</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="at">-h</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Using <code>-h</code> with <em>most</em> tools will bring up usage information along with all their options. It is a <del>lazy</del> nice way to make to sure that the software is installed!</p></li>
-<li><p>To exit the HPC, simply press <code>ctl</code>+<code>d</code> at the same time! You should see something like: <code>Connection to hpc.example.edu closed.</code></p></li>
+<li><p>To exit the HPC, simply press <code>ctl</code>+<code>d</code> at the same time! You should see something like: <code>Connection to bora.sciclone.wm.edu closed.</code></p></li>
 </ol>
 <p>Disconnecting from the HPC is safe to do any time that a job is running or queued!</p>
 <p>In fact, that is the advantage of the HPC! You can queue some work then do something else (nap, eat some cookies, compose a bioinformatics sonnet, etc)</p>
@@ -637,7 +634,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
 <ol type="1">
 <li><p>Use <code>ssh</code> to log onto <code>bora</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Move into your Biol404L directory</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> scr10/Biol404L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Make two new directories, <code>raw_read_prep</code> and <code>transcript_quantification</code>, in your Biol404L directory</p>
@@ -646,14 +643,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniforge3/24.9.2-0</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate sra_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
-<p>Completion verified on October 5, 2026; see the <a href="../weekly-notes/lab-completion-audit.html">HPC product audit</a>. Checkmarks record current verified completion, not the date each task originally occurred.</p>
-<section id="cacao-project-connection-record" class="level2">
-<h2 class="anchored" data-anchor-id="cacao-project-connection-record">Cacao project connection record</h2>
-<p>On November 30, Ethan connected to Bora from Windows using the Cloudflare VPN. The remote prompt displayed <code>[bora]</code>. The cacao index file he located was <code>~/scr10/YOUR_LAB_FOLDER/CHOCOLATE_2026-11-09/reference/cacao_index/index.ssi</code>. The saved file and build log identify the project directory for the next session. <a href="../projects/Semester-Project/index.html">Project record</a></p>
-<p><em>November 30 project record organized with AI assistance from Ethan’s files and reported output.</em></p>
 
 
-</section>
+
 </section>
 
 </main> <!-- /main -->

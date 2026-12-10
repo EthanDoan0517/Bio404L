@@ -183,16 +183,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#gene-ontology-enrichment-analyses" id="toc-gene-ontology-enrichment-analyses" class="nav-link" data-scroll-target="#gene-ontology-enrichment-analyses">Gene Ontology Enrichment Analyses</a></li>
   <li><a href="#other-cool-visualizations-played-with-too-late-on-sunday-to-break-down" id="toc-other-cool-visualizations-played-with-too-late-on-sunday-to-break-down" class="nav-link" data-scroll-target="#other-cool-visualizations-played-with-too-late-on-sunday-to-break-down">Other cool visualizations (played with too late on Sunday to break down)</a></li>
   </ul></li>
-  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a>
-  <ul class="collapse">
-  <li><a href="#verified-outputs-november-2-2026" id="toc-verified-outputs-november-2-2026" class="nav-link" data-scroll-target="#verified-outputs-november-2-2026">Verified outputs, November 2, 2026</a>
-  <ul class="collapse">
-  <li><a href="#ontology-exports" id="toc-ontology-exports" class="nav-link" data-scroll-target="#ontology-exports">Ontology exports</a></li>
-  <li><a href="#download-the-verified-tables" id="toc-download-the-verified-tables" class="nav-link" data-scroll-target="#download-the-verified-tables">Download the verified tables</a></li>
-  </ul></li>
-  <li><a href="#figure-status-for-the-cacao-talk" id="toc-figure-status-for-the-cacao-talk" class="nav-link" data-scroll-target="#figure-status-for-the-cacao-talk">Figure status for the cacao talk</a></li>
-  </ul></li>
-  </ul>
+  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a></li>
+</ul>
 </nav>
     </div>
 <!-- main -->
@@ -269,15 +261,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Using BiocManager, install: - [x] clusterProfiler - [x] AnnotationHub - [x] ashr</p>
 <p>We also need to install a few “normal” packages that may not be pre-installed yet - [x] ggplot2 - [x] dplyr - [x] RColorBrewer - [x] tibble - [x] tidyr - [x] scales</p>
 <p>Once installed, make sure to load the libraries too! You can follow the example below</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RColorBrewer)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(clusterProfiler)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(AnnotationHub)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ashr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="sourceCode r"><code>library(ggplot2)
+library(dplyr)
+library(RColorBrewer)
+library(tibble)
+library(tidyr)
+library(scales)
+library(clusterProfiler)
+library(AnnotationHub)
+library(ashr)</code></pre>
 <hr>
 </section>
 <section id="preparing-todays-lab" class="level2">
@@ -454,7 +446,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Let’s stop for a moment. This plot is showing us the GO terms enriched in our differential gene expression data. They are NOT showing us those that are specifically up-regulated or down-regulated.</p>
 <p>Repeat <code>Steps 8 &amp; 9</code>, with the significantly up-regulated and down-regulated gene sets and see what you get!</p>
 <p>I recommend updating the <code>ego</code> variable to something specific to the up/down regulated genes. I like to use: <code>sig_up_ego</code> and <code>sig_down_ego</code>, so I can quickly call on these plots without having to run any additional analyses.</p>
-<p>I find these fascinating!</p></li>
+<p>I find these fascinating!</p>
+<pre class="sourceCode r"><code>sig_up_ego &lt;- enrichGO(gene = clean_sig_up_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)
+dotplot(sig_up_ego, showCategory = 50)
+sig_down_ego &lt;- enrichGO(gene = clean_sig_down_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)
+dotplot(sig_down_ego, showCategory = 50)</code></pre></li>
 <li><p>Before we move on, you can save the results for ALL of these data.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>goa_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(ego)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>up_goa_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(sig_up_ego)</span>
@@ -474,7 +470,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="other-cool-visualizations-played-with-too-late-on-sunday-to-break-down" class="level2">
 <h2 class="anchored" data-anchor-id="other-cool-visualizations-played-with-too-late-on-sunday-to-break-down">Other cool visualizations (played with too late on Sunday to break down)</h2>
 <ol type="1">
-<li><p>Re-run the <code>enrichGO</code> for your up-regulated genes (<code>sig_up_ego</code>), with <code>ont = ALL</code></p></li>
+<li><p>Re-run the <code>enrichGO</code> for your up-regulated genes (<code>sig_up_ego</code>), with <code>ont = ALL</code></p>
+<pre class="sourceCode r"><code>sig_up_ego &lt;- enrichGO(gene = clean_sig_up_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "ALL", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)</code></pre></li>
 <li><p>Then run the following command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p_facet <span class="ot">&lt;-</span> <span class="fu">barplot</span>(</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  sig_up_ego,</span>
@@ -496,196 +493,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This is for your reference in the future, so you don’t have to slog through all the work above! Also, what a great way to practice this week :)</p>
 <p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
 <p>With the packages installed, you will not need to run the installation a second time!</p>
-<section id="verified-outputs-november-2-2026" class="level2">
-<h2 class="anchored" data-anchor-id="verified-outputs-november-2-2026">Verified outputs, November 2, 2026</h2>
-<p>All new analysis code was generated with Codex and is marked in <a href="../scripts/dge_follow_up.R">dge_follow_up.R</a>. This section records actual code execution. Personal answers and poster interpretations remain for the student.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 12%">
-<col style="width: 11%">
-<col style="width: 6%">
-<col style="width: 15%">
-<col style="width: 15%">
-<col style="width: 3%">
-<col style="width: 5%">
-<col style="width: 13%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">comparison</th>
-<th style="text-align: left;">denominator</th>
-<th style="text-align: left;">numerator</th>
-<th style="text-align: right;">genes</th>
-<th style="text-align: right;">padj_available</th>
-<th style="text-align: right;">FDR_below_0.05</th>
-<th style="text-align: right;">UP</th>
-<th style="text-align: right;">DOWN</th>
-<th style="text-align: right;">missing_padj</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Maine_29C_vs_21C</td>
-<td style="text-align: left;">Maine_21C</td>
-<td style="text-align: left;">Maine_29C</td>
-<td style="text-align: right;">13358</td>
-<td style="text-align: right;">13086</td>
-<td style="text-align: right;">1293</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">49</td>
-<td style="text-align: right;">272</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Panama_29C_vs_21C</td>
-<td style="text-align: left;">Panama_21C</td>
-<td style="text-align: left;">Panama_29C</td>
-<td style="text-align: right;">13358</td>
-<td style="text-align: right;">13086</td>
-<td style="text-align: right;">2533</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">164</td>
-<td style="text-align: right;">272</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Panama_vs_Maine_21C</td>
-<td style="text-align: left;">Maine_21C</td>
-<td style="text-align: left;">Panama_21C</td>
-<td style="text-align: right;">13358</td>
-<td style="text-align: right;">13086</td>
-<td style="text-align: right;">376</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">272</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Panama_vs_Maine_29C</td>
-<td style="text-align: left;">Maine_29C</td>
-<td style="text-align: left;">Panama_29C</td>
-<td style="text-align: right;">13358</td>
-<td style="text-align: right;">13086</td>
-<td style="text-align: right;">725</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">272</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><code>UP</code> means shrunken log2 fold change &gt;1 and padj &lt;0.05; <code>DOWN</code> means shrunken log2 fold change &lt;-1 and padj &lt;0.05. The numerator is listed explicitly in the table. The original four-comparison fit was reused only after its inputs matched their saved checksums. P-values are unchanged by the shrinkage step.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../results/drosophila-2026-11-02/Maine_MA_raw_vs_ashr.png" class="img-fluid figure-img"></p>
-<figcaption>Maine MA plots before and after ashr shrinkage</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../results/drosophila-2026-11-02/Maine_volcano_ashr.png" class="img-fluid figure-img"></p>
-<figcaption>Maine volcano plot, with all finite fold-change values retained</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../results/drosophila-2026-11-02/Dmel_variable_gene_heatmap.png" class="img-fluid figure-img"></p>
-<figcaption>Heatmap of the 1,000 most variable genes</figcaption>
-</figure>
-</div>
-<p>The heatmap uses rlog-transformed data and row z-scores for the top 1,000 variable genes. This is an explicit visualization change from clustering all 13,358 rows in the teaching example, to keep memory use manageable. The selection is saved.</p>
-<section id="ontology-exports" class="level3">
-<h3 class="anchored" data-anchor-id="ontology-exports">Ontology exports</h3>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">set</th>
-<th style="text-align: right;">query_genes</th>
-<th style="text-align: right;">mapped_query_genes</th>
-<th style="text-align: right;">mapped_universe</th>
-<th style="text-align: right;">BP_terms</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">All</td>
-<td style="text-align: right;">99</td>
-<td style="text-align: right;">99</td>
-<td style="text-align: right;">13086</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Up</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">13086</td>
-<td style="text-align: right;">15</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Down</td>
-<td style="text-align: right;">49</td>
-<td style="text-align: right;">49</td>
-<td style="text-align: right;">13086</td>
-<td style="text-align: right;">2</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>The analysis uses the installed, versioned <code>org.Dm.eg.db</code> 3.20.0 rather than a hard-coded AnnotationHub record. Its database metadata and R session versions are saved with the results. <code>FLYBASECG</code> keys were checked. The comparison-specific universe starts with 13,086 genes with nonmissing adjusted p-values, then <code>enrichGO</code> limits it to genes annotated to the requested ontology. For the combined BP result, the effective annotated universe is 10,756 and the annotated query contains 70 genes (see the exported BgRatio and GeneRatio).</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../results/drosophila-2026-11-02/GO_BP_All.png" class="img-fluid figure-img"></p>
-<figcaption>GO enrichment for all selected Maine DEGs</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../results/drosophila-2026-11-02/GO_BP_Up.png" class="img-fluid figure-img"></p>
-<figcaption>GO enrichment for upregulated Maine DEGs</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../results/drosophila-2026-11-02/GO_BP_Down.png" class="img-fluid figure-img"></p>
-<figcaption>GO enrichment for downregulated Maine DEGs</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../results/drosophila-2026-11-02/GO_BP_network.png" class="img-fluid figure-img"></p>
-<figcaption>Similarity network of enriched biological-process terms</figcaption>
-</figure>
-</div>
-<p>All, upregulated, and downregulated sets were exported separately. The mistaken downregulated-export variable in the original handout was corrected. Full result CSVs retain a gene identifier column. The <code>ALL</code>-ontology exploratory export and plot are also in the results folder. Enrichment indicates over-representation in these selected gene sets; this processing record does not supply a biological interpretation or a poster conclusion.</p>
+<pre class="sourceCode r"><code>dds$group &lt;- relevel(dds$group, ref = "Maine_21C")
+dds &lt;- DESeq(dds)
+result_maine_21C_29C_ashr &lt;- lfcShrink(dds, contrast = c("group", "Maine_29C", "Maine_21C"), type = "ashr", alpha = 0.05)
+res_df &lt;- as.data.frame(result_maine_21C_29C_ashr) %&gt;% tibble::rownames_to_column("gene")
+res_df &lt;- res_df %&gt;% filter(!is.na(padj))
+res_df &lt;- res_df %&gt;% mutate(diffexpressed = case_when(
+  log2FoldChange &gt; 1 &amp; padj &lt; 0.05 ~ "UP",
+  log2FoldChange &lt; -1 &amp; padj &lt; 0.05 ~ "DOWN",
+  TRUE ~ "NOT"
+))</code></pre>
 </section>
-<section id="download-the-verified-tables" class="level3">
-<h3 class="anchored" data-anchor-id="download-the-verified-tables">Download the verified tables</h3>
-<ul>
-<li><a href="../results/drosophila-2026-11-02/contrast_summary.csv">Four-comparison summary</a></li>
-<li><a href="../results/drosophila-2026-11-02/Maine_29C_vs_21C.ashr.csv">Maine, 29C versus 21C</a></li>
-<li><a href="../results/drosophila-2026-11-02/Panama_29C_vs_21C.ashr.csv">Panama, 29C versus 21C</a></li>
-<li><a href="../results/drosophila-2026-11-02/Panama_vs_Maine_21C.ashr.csv">Panama versus Maine at 21C</a></li>
-<li><a href="../results/drosophila-2026-11-02/Panama_vs_Maine_29C.ashr.csv">Panama versus Maine at 29C</a></li>
-<li><a href="../results/drosophila-2026-11-02/Dmel_NormCounts.DGE.csv">Normalized gene counts</a></li>
-<li><a href="../results/drosophila-2026-11-02/Maine_21C_29C.All_DEGs.GOEnrichment.csv">GO, all selected genes</a></li>
-<li><a href="../results/drosophila-2026-11-02/Maine_21C_29C.Up_DEGs.GOEnrichment.csv">GO, upregulated genes</a></li>
-<li><a href="../results/drosophila-2026-11-02/Maine_21C_29C.Down_DEGs.GOEnrichment.csv">GO, downregulated genes</a></li>
-<li><a href="../results/drosophila-2026-11-02/sessionInfo.txt">Saved R/package versions</a></li>
-</ul>
-</section>
-</section>
-<section id="figure-status-for-the-cacao-talk" class="level2">
-<h2 class="anchored" data-anchor-id="figure-status-for-the-cacao-talk">Figure status for the cacao talk</h2>
-<p>The plots above are from the fruit-fly lab. The <a href="../projects/Semester-Project/index.html">cacao project</a> has the final PCA, MA plots and Biological Process results. The <a href="../guided-labs/sra-fastqc-trim.html#cacao-pilot">separate four-run pilot</a> was used for read-quality checks.</p>
-
-
-</section>
-</section>
-
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

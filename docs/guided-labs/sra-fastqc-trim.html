@@ -178,17 +178,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overview-of-todays-lab" id="toc-overview-of-todays-lab" class="nav-link" data-scroll-target="#overview-of-todays-lab">Overview of today’s lab</a></li>
   <li><a href="#downloading-inspecting-and-trimming-sra-datasets" id="toc-downloading-inspecting-and-trimming-sra-datasets" class="nav-link" data-scroll-target="#downloading-inspecting-and-trimming-sra-datasets">Downloading, inspecting, and trimming SRA datasets</a></li>
   <li><a href="#before-we-get-started" id="toc-before-we-get-started" class="nav-link" data-scroll-target="#before-we-get-started">Before we get started</a></li>
-  <li><a href="#connecting-to-hpc.example.edu-and-preparing-for-todays-lab" id="toc-connecting-to-hpc.example.edu-and-preparing-for-todays-lab" class="nav-link" data-scroll-target="#connecting-to-hpc.example.edu-and-preparing-for-todays-lab">Connecting to <code>hpc.example.edu</code> and preparing for today’s lab</a></li>
+  <li><a href="#connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab" id="toc-connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab" class="nav-link" data-scroll-target="#connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab">Connecting to <code>bora.sciclone.wm.edu</code> and preparing for today’s lab</a></li>
   <li><a href="#downloading-sra-datasets" id="toc-downloading-sra-datasets" class="nav-link" data-scroll-target="#downloading-sra-datasets">Downloading SRA datasets</a></li>
   <li><a href="#unpacking-sra-datasets" id="toc-unpacking-sra-datasets" class="nav-link" data-scroll-target="#unpacking-sra-datasets">Unpacking SRA datasets</a></li>
   <li><a href="#trimming-raw-sra-datasets" id="toc-trimming-raw-sra-datasets" class="nav-link" data-scroll-target="#trimming-raw-sra-datasets">Trimming raw SRA datasets</a></li>
   <li><a href="#cleaning-up-after-ourselves" id="toc-cleaning-up-after-ourselves" class="nav-link" data-scroll-target="#cleaning-up-after-ourselves">Cleaning up after ourselves</a></li>
   <li><a href="#downloading-files-to-your-local-computer" id="toc-downloading-files-to-your-local-computer" class="nav-link" data-scroll-target="#downloading-files-to-your-local-computer">Downloading files to your local computer!</a></li>
   </ul></li>
-  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a>
-  <ul class="collapse">
-  <li><a href="#cacao-pilot" id="toc-cacao-pilot" class="nav-link" data-scroll-target="#cacao-pilot">Cacao pilot quality checks</a></li>
-  </ul></li>
+  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a></li>
   </ul>
 </nav>
     </div>
@@ -234,7 +231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="goals-of-the-lab-overall" class="level1">
 <h1>Goals of the lab overall</h1>
-<p>The skills acquired in this lab class are crucial for bioinformatic tasks using molecular data, such as data analysis, scripting, and working in high-performance computing (HPC) environments. My hope is that you donâ€™t just type the commands into the terminal and move on – I would like you to <strong><em>think</em></strong> about what these commands are doing and start imagining how they could be useful in analyzing your own data.</p>
+<p>The skills acquired in this lab class are crucial for bioinformatic tasks using molecular data, such as data analysis, scripting, and working in high-performance computing (HPC) environments. My hope is that you don’t just type the commands into the terminal and move on – I would like you to <strong><em>think</em></strong> about what these commands are doing and start imagining how they could be useful in analyzing your own data.</p>
 <section id="for-your-success-in-the-lab" class="level2">
 <h2 class="anchored" data-anchor-id="for-your-success-in-the-lab">For your success in the lab</h2>
 <p>Each lab is inteded to be a reference point for you on various bioinformatic tasks. To make the most of these labs, please treat them like a <strong>personal resource</strong>, so adjust any specific commands accordingly.</p>
@@ -265,14 +262,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="before-we-get-started">Before we get started</h2>
 <p>Today, we will be using previously published data from Zhao <strong>et al.</strong> (2015). On Blackboard you will see a PDF of the paper, as well as the <code>DGE.Drosophila.Metadata.csv</code> file. You will need the information in this file, which includes all the relevant metadata associated with the experiment. While you will rely on this file today to download the raw sequencing data (<code>SRR numbers</code>), you will be updating this file in the next <code>qmd</code> file, as this lab/page is focused <strong>solely</strong> on the initial data downloading and processing.</p>
 </section>
-<section id="connecting-to-hpc.example.edu-and-preparing-for-todays-lab" class="level2">
-<h2 class="anchored" data-anchor-id="connecting-to-hpc.example.edu-and-preparing-for-todays-lab">Connecting to <code>hpc.example.edu</code> and preparing for today’s lab</h2>
+<section id="connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab" class="level2">
+<h2 class="anchored" data-anchor-id="connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab">Connecting to <code>bora.sciclone.wm.edu</code> and preparing for today’s lab</h2>
 <p>We are going to first access the HPC again, as you did in our first lab. Refer to your notes as needed!</p>
 <ol type="1">
 <li><p>Download your empty lab reposity from GitHub (only need to do this the first day)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Move into your lab folder (this should be in the <code>scr10</code> directory)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/Biol404L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Make a new directory called <code>raw_read_prep</code> if you have not already!</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="In case you get stumped">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -575,7 +572,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Copy the output location! You will paste it in the next command!</p>
 <p>Download <strong><em>all</em></strong> the <code>.html</code> to your current working directory on your laptop.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/raw_read_prep/*.html"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="st">"etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/raw_read_prep/*.html"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <hr>
 </section>
@@ -587,9 +584,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
 <ol type="1">
 <li><p>Use <code>ssh</code> to log onto <code>bora</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Move into your <code>raw_read_prep</code> directory inside your Biol404L directory</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER/raw_read_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/Biol404L/raw_read_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Activate your conda <code>sra_prep</code> container (make sure to load miniforge3 first)</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniforge3/24.9.2-0</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate sra_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
@@ -614,70 +611,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-ri</span> SRR1576457 Dmel_Maine_21C_Rep1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <p>My processing order is <code>prefetch</code> → <code>parallel-fastq-dump</code> → <code>fastp</code> → inspect the QC report → Salmon quantification. Match every accession to <code>DGE.Drosophila.Metadata.csv</code>. A finished job alone is insufficient: check nonempty paired outputs, retained-read counts, and logs before removing intermediates.</p>
-<p>The verified per-sample results and resolved Panama processing problems are recorded in the <a href="../weekly-notes/lab-completion-audit.html">completion audit</a>.</p>
-<p>Completion verified on October 5, 2026; see the <a href="../weekly-notes/lab-completion-audit.html">HPC product audit</a>. Checkmarks record current verified completion, not the date each task originally occurred.</p>
-<section id="cacao-pilot" class="level2">
-<h2 class="anchored" data-anchor-id="cacao-pilot">Cacao pilot quality checks</h2>
-<p>Bora’s <code>pilot/fetch_complete.json</code> records the first 200,000 read pairs from each of four runs. SRR3217276 and SRR3217277 are cultivated. SRR3217278 and SRR3217279 are wild. Each pair has two reads, which gave eight read files for FastQC.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>FastQC check</th>
-<th>Pilot result across eight files</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Per base sequence quality (confidence in base calls)</td>
-<td>8 PASS</td>
-</tr>
-<tr class="even">
-<td>Adapter Content (known adapter sequences)</td>
-<td>8 PASS</td>
-</tr>
-<tr class="odd">
-<td>Per base sequence content (proportions of A, C, G and T at each position)</td>
-<td>8 FAIL</td>
-</tr>
-</tbody>
-</table>
-<p>Ethan inspected read 1 of SRR3217276. These are two rows from its existing <code>fastqc_data.txt</code>, rounded to one decimal place.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: right;">Read position</th>
-<th style="text-align: right;">A (%)</th>
-<th style="text-align: right;">C (%)</th>
-<th style="text-align: right;">G (%)</th>
-<th style="text-align: right;">T (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">14.9</td>
-<td style="text-align: right;">48.4</td>
-<td style="text-align: right;">24.4</td>
-<td style="text-align: right;">12.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">27.5</td>
-<td style="text-align: right;">22.4</td>
-<td style="text-align: right;">23.1</td>
-<td style="text-align: right;">27.0</td>
-</tr>
-</tbody>
-</table>
-<p>Ethan’s observation about the end of the read was “its waay more balanced.” The percentages describe how often each base appeared across reads at that position. FastQC reports unidentified bases (N) in a separate module, which passed for this file. These are technical checks on the first four subsets. Evidence of full-run trimming is still needed for the cacao project. <a href="../projects/Semester-Project/index.html">Bora records and course workflow</a></p>
-<p><em>November 30 project record organized with AI assistance from Ethan’s files and reported output.</em></p>
 
 
-</section>
+
+
 </section>
 
 </main> <!-- /main -->

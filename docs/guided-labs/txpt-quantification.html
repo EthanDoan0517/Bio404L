@@ -182,10 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#quantify-transcript-abundance" id="toc-quantify-transcript-abundance" class="nav-link" data-scroll-target="#quantify-transcript-abundance">Quantify Transcript Abundance!</a></li>
   <li><a href="#downloading-the-salmon-quantification-files" id="toc-downloading-the-salmon-quantification-files" class="nav-link" data-scroll-target="#downloading-the-salmon-quantification-files">Downloading the <code>Salmon</code> quantification files</a></li>
   </ul></li>
-  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a>
-  <ul class="collapse">
-  <li><a href="#cacao-reference-index-and-quantification-status" id="toc-cacao-reference-index-and-quantification-status" class="nav-link" data-scroll-target="#cacao-reference-index-and-quantification-status">Cacao reference index and quantification status</a></li>
-  </ul></li>
+  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a></li>
   </ul>
 </nav>
     </div>
@@ -231,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="goals-of-the-lab-overall" class="level1">
 <h1>Goals of the lab overall</h1>
-<p>The skills acquired in this lab class are crucial for bioinformatic tasks using molecular data, such as data analysis, scripting, and working in high-performance computing (HPC) environments. My hope is that you donâ€™t just type the commands into the terminal and move on – I would like you to <strong><em>think</em></strong> about what these commands are doing and start imagining how they could be useful in analyzing your own data.</p>
+<p>The skills acquired in this lab class are crucial for bioinformatic tasks using molecular data, such as data analysis, scripting, and working in high-performance computing (HPC) environments. My hope is that you don’t just type the commands into the terminal and move on – I would like you to <strong><em>think</em></strong> about what these commands are doing and start imagining how they could be useful in analyzing your own data.</p>
 <section id="for-your-success-in-the-lab" class="level2">
 <h2 class="anchored" data-anchor-id="for-your-success-in-the-lab">For your success in the lab</h2>
 <p>Each lab is inteded to be a reference point for you on various bioinformatic tasks. To make the most of these labs, please treat them like a <strong>personal resource</strong>, so adjust any specific commands accordingly.</p>
@@ -275,12 +272,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>In <strong>one</strong> of those terminals, log onto the HPC</p></li>
 <li><p>On the HPC and in your lab folder in <code>scr10</code>, you should (hopefully) have a <code>transcript_quantification</code> folder. If you do not, then make one <strong>in your lab folder</strong></p></li>
 <li><p>Move into the <code>transcript_quantification</code> folder</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER/transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/Biol404L/transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Use <code>pwd</code> to view the <code>PATH</code> to this folder. Make sure to copy this path!</p></li>
 <li><p>You will use your <strong>local</strong> terminal (not connected to the HPC) to upload data to the <code>transcript_quantification</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local Git Bash: course files found on this computer.</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Desktop/Guided_DGE_Data/Guided_DGE_Data</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>scp</code> works by moving files <strong>from</strong> a location <strong>to</strong> another location.</p>
 <p>By putting the files from your computer first, <code>scp</code> will copy those files <strong>from</strong> your computer <strong>to</strong> the HPC. Later, we will do the reverse.</p></li>
 <li><p>Once your <strong>local</strong> terminal says the files have uploaded, you can close it.</p></li>
@@ -446,8 +443,8 @@ Caution
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">salmon</span> quant <span class="dt">\</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">-i</span> dmel_index <span class="dt">\</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">-l</span> A <span class="dt">\</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">-1</span> ~/scr10/YOUR_LAB_FOLDER/raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz <span class="dt">\</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">-2</span> ~/scr10/YOUR_LAB_FOLDER/raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz <span class="dt">\</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">-1</span> ~/scr10/Biol404L/raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz <span class="dt">\</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">-2</span> ~/scr10/Biol404L/raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz <span class="dt">\</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">-p</span> 8 <span class="dt">\</span></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">-o</span> Salmon_Quant/Dmel_Maine_21C_Rep1_Quant</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can see that I added the sample information to the <code>-o</code> to make it clear which set of trimmed reads were being processed.</p></li>
@@ -492,7 +489,7 @@ Caution
 <p>**Make sure you are in the <code>quant_data</code> folder before continuing!</p>
 <p>When ready, we will use <code>scp</code> to download the data <strong>from</strong> the HPC <strong>to</strong> our <code>quant_data</code> folder locally.</p>
 <p>In your <strong>local</strong> terminal, use <code>scp</code> to download the data.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled" title="For Mac Users">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -506,7 +503,7 @@ Caution
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Sometimes the terminal hates the <code>wildcard</code> character, <code>*</code>. To force it to use it in a way that makes sense, you just need to slightly adjust the <code>scp</code> command</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div></li>
@@ -521,13 +518,13 @@ Caution
 <p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
 <ol type="1">
 <li><p>Log onto the HPC</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Move into your <code>transcript_quantification</code> folder on the HPC</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER/transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/Biol404L/transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>In a new terminal, copy files for today’s lab to the <code>transcript_quantification</code> folder on the HPC</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local Git Bash: course files found on this computer.</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Desktop/Guided_DGE_Data/Guided_DGE_Data</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Prepare the <code>Salmon</code> index files! – ONLY NEEDS TO BE DONE ONE TIME!</p>
 <ol type="a">
 <li><p>Merge the transcriptome and genome files into one file</p>
@@ -556,15 +553,11 @@ Caution
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local Git Bash; if Desktop is redirected, use its actual location.</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Desktop/Guided_DGE_Analysis/quant_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Download all the outputs from the <code>Salmon_Quant</code> folder on the HPC to the <code>quant_data</code> on your computer</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
-<p>Completion verified on October 5, 2026; see the <a href="../weekly-notes/lab-completion-audit.html">HPC product audit</a>. Checkmarks record current verified completion, not the date each task originally occurred.</p>
-<section id="cacao-reference-index-and-quantification-status" class="level2">
-<h2 class="anchored" data-anchor-id="cacao-reference-index-and-quantification-status">Cacao reference index and quantification status</h2>
-<p>The November 9 Bora job recorded a completed Salmon index. All 20 full sample folders now contain a verified <code>quant.sf</code>. The <a href="../projects/Semester-Project/workflow.html">project workflow</a> links the accession sheet, full quantifications and index log.</p>
 
 
-</section>
+
 </section>
 
 </main> <!-- /main -->

@@ -417,6 +417,13 @@ up-regulated or down-regulated.
 
     I find these fascinating!
 
+    ```r
+    sig_up_ego <- enrichGO(gene = clean_sig_up_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)
+    dotplot(sig_up_ego, showCategory = 50)
+    sig_down_ego <- enrichGO(gene = clean_sig_down_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)
+    dotplot(sig_down_ego, showCategory = 50)
+    ```
+
 11. Before we move on, you can save the results for ALL of these data.
     ```r
     goa_summary <- data.frame(ego)
@@ -454,6 +461,10 @@ to think of the class as giving you the "activation energy" to catalyze your own
 
 1. Re-run the `enrichGO` for your up-regulated genes (`sig_up_ego`), with `ont = ALL`
 
+   ```r
+   sig_up_ego <- enrichGO(gene = clean_sig_up_names, universe = clean_uni_names, OrgDb = org_db, keyType = "FLYBASECG", ont = "ALL", pAdjustMethod = "BH", qvalueCutoff = 0.05, readable = TRUE)
+   ```
+
 2. Then run the following command:
    ```r
    p_facet <- barplot(
@@ -482,79 +493,15 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 With the packages installed, you will not need to run the installation a second time!
 
 
-## Verified outputs, November 2, 2026
-
-All new analysis code was generated with Codex and is marked in
-[dge_follow_up.R](../scripts/dge_follow_up.R). This section records actual code
-execution. Personal answers and poster interpretations remain for the student.
-
-```{r}
-#| label: verified-dge-summary
-#| echo: false
-out <- "../results/drosophila-2026-11-02"
-stopifnot(file.exists(file.path(out, "run_status.json")))
-knitr::kable(read.csv(file.path(out, "contrast_summary.csv")))
+```r
+dds$group <- relevel(dds$group, ref = "Maine_21C")
+dds <- DESeq(dds)
+result_maine_21C_29C_ashr <- lfcShrink(dds, contrast = c("group", "Maine_29C", "Maine_21C"), type = "ashr", alpha = 0.05)
+res_df <- as.data.frame(result_maine_21C_29C_ashr) %>% tibble::rownames_to_column("gene")
+res_df <- res_df %>% filter(!is.na(padj))
+res_df <- res_df %>% mutate(diffexpressed = case_when(
+  log2FoldChange > 1 & padj < 0.05 ~ "UP",
+  log2FoldChange < -1 & padj < 0.05 ~ "DOWN",
+  TRUE ~ "NOT"
+))
 ```
-
-`UP` means shrunken log2 fold change >1 and padj <0.05; `DOWN` means shrunken
-log2 fold change <-1 and padj <0.05. The numerator is listed explicitly in the
-table. The original four-comparison fit was reused only after its inputs matched
-their saved checksums. P-values are unchanged by the shrinkage step.
-
-![Maine MA plots before and after ashr shrinkage](../results/drosophila-2026-11-02/Maine_MA_raw_vs_ashr.png)
-
-![Maine volcano plot, with all finite fold-change values retained](../results/drosophila-2026-11-02/Maine_volcano_ashr.png)
-
-![Heatmap of the 1,000 most variable genes](../results/drosophila-2026-11-02/Dmel_variable_gene_heatmap.png)
-
-The heatmap uses rlog-transformed data and row z-scores for the top 1,000 variable
-genes. This is an explicit visualization change from clustering all 13,358 rows
-in the teaching example, to keep memory use manageable. The selection is saved.
-
-### Ontology exports
-
-```{r}
-#| label: verified-go-summary
-#| echo: false
-knitr::kable(read.csv(file.path(out, "GO_summary.csv")))
-```
-
-The analysis uses the installed, versioned `org.Dm.eg.db` 3.20.0 rather than a
-hard-coded AnnotationHub record. Its database metadata and R session versions
-are saved with the results. `FLYBASECG` keys were checked. The comparison-specific
-universe starts with 13,086 genes with nonmissing adjusted p-values, then
-`enrichGO` limits it to genes annotated to the requested ontology. For the combined
-BP result, the effective annotated universe is 10,756 and the annotated query
-contains 70 genes (see the exported BgRatio and GeneRatio).
-
-![GO enrichment for all selected Maine DEGs](../results/drosophila-2026-11-02/GO_BP_All.png)
-
-![GO enrichment for upregulated Maine DEGs](../results/drosophila-2026-11-02/GO_BP_Up.png)
-
-![GO enrichment for downregulated Maine DEGs](../results/drosophila-2026-11-02/GO_BP_Down.png)
-
-![Similarity network of enriched biological-process terms](../results/drosophila-2026-11-02/GO_BP_network.png)
-
-All, upregulated, and downregulated sets were exported separately. The mistaken
-downregulated-export variable in the original handout was corrected. Full result
-CSVs retain a gene identifier column. The `ALL`-ontology exploratory export and
-plot are also in the results folder. Enrichment indicates over-representation in
-these selected gene sets; this processing record does not supply a biological
-interpretation or a poster conclusion.
-
-### Download the verified tables
-
-- [Four-comparison summary](../results/drosophila-2026-11-02/contrast_summary.csv)
-- [Maine, 29C versus 21C](../results/drosophila-2026-11-02/Maine_29C_vs_21C.ashr.csv)
-- [Panama, 29C versus 21C](../results/drosophila-2026-11-02/Panama_29C_vs_21C.ashr.csv)
-- [Panama versus Maine at 21C](../results/drosophila-2026-11-02/Panama_vs_Maine_21C.ashr.csv)
-- [Panama versus Maine at 29C](../results/drosophila-2026-11-02/Panama_vs_Maine_29C.ashr.csv)
-- [Normalized gene counts](../results/drosophila-2026-11-02/Dmel_NormCounts.DGE.csv)
-- [GO, all selected genes](../results/drosophila-2026-11-02/Maine_21C_29C.All_DEGs.GOEnrichment.csv)
-- [GO, upregulated genes](../results/drosophila-2026-11-02/Maine_21C_29C.Up_DEGs.GOEnrichment.csv)
-- [GO, downregulated genes](../results/drosophila-2026-11-02/Maine_21C_29C.Down_DEGs.GOEnrichment.csv)
-- [Saved R/package versions](../results/drosophila-2026-11-02/sessionInfo.txt)
-
-## Figure status for the cacao talk
-
-The plots above are from the fruit-fly lab. The [cacao project](../projects/Semester-Project/index.qmd) has the final PCA, MA plots and Biological Process results. The [separate four-run pilot](sra-fastqc-trim.qmd#cacao-pilot) was used for read-quality checks.

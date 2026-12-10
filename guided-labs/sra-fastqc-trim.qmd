@@ -14,7 +14,7 @@ keywords:
 # Goals of the lab overall
 
 The skills acquired in this lab class are crucial for bioinformatic tasks using molecular data, such as data analysis, scripting,
-and working in high-performance computing (HPC) environments. My hope is that you donâ€™t just type the commands into the terminal and
+and working in high-performance computing (HPC) environments. My hope is that you don’t just type the commands into the terminal and
 move on -- I would like you to ***think*** about what these commands are doing and start imagining how they could be useful in analyzing your own data.
 
 ## For your success in the lab
@@ -57,19 +57,19 @@ in the next `qmd` file, as this lab/page is focused **solely** on the initial
 data downloading and processing.
 
 
-## Connecting to `hpc.example.edu` and preparing for today's lab
+## Connecting to `bora.sciclone.wm.edu` and preparing for today's lab
 
 We are going to first access the HPC again, as you did in our first lab. Refer to
 your notes as needed!
 
 1. Download your empty lab reposity from GitHub (only need to do this the first day)
    ```bash
-   ssh YOUR_USERNAME@hpc.example.edu
+   ssh etdoan@bora.sciclone.wm.edu
    ```
 
 2. Move into your lab folder (this should be in the `scr10` directory)
    ```bash
-   cd ~/scr10/YOUR_LAB_FOLDER
+   cd ~/scr10/Biol404L
    ```
 
 3. Make a new directory called `raw_read_prep` if you have not already!
@@ -370,7 +370,7 @@ of where you currently are. This should be where the `.html` files are stored.
 laptop.
 
    ```bash
-   scp "YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/raw_read_prep/*.html" .
+   scp "etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/raw_read_prep/*.html" .
    ```
 
 ---
@@ -386,12 +386,12 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 
 1. Use `ssh` to log onto `bora`
    ```bash
-   ssh YOUR_USERNAME@hpc.example.edu
+   ssh etdoan@bora.sciclone.wm.edu
    ```
 
 2. Move into your `raw_read_prep` directory inside your Biol404L directory
    ```bash
-   cd ~/scr10/YOUR_LAB_FOLDER/raw_read_prep
+   cd ~/scr10/Biol404L/raw_read_prep
    ```
 
 3. Activate your conda `sra_prep` container (make sure to load miniforge3 first)
@@ -445,28 +445,3 @@ and the output names to save them.
 
 My processing order is `prefetch` → `parallel-fastq-dump` → `fastp` → inspect the QC report → Salmon quantification. Match every accession to `DGE.Drosophila.Metadata.csv`. A finished job alone is insufficient: check nonempty paired outputs, retained-read counts, and logs before removing intermediates.
 
-The verified per-sample results and resolved Panama processing problems are recorded in the [completion audit](../weekly-notes/lab-completion-audit.qmd).
-
-
-Completion verified on October 5, 2026; see the [HPC product audit](../weekly-notes/lab-completion-audit.qmd). Checkmarks record current verified completion, not the date each task originally occurred.
-
-## Cacao pilot quality checks {#cacao-pilot}
-
-Bora's `pilot/fetch_complete.json` records the first 200,000 read pairs from each of four runs. SRR3217276 and SRR3217277 are cultivated. SRR3217278 and SRR3217279 are wild. Each pair has two reads, which gave eight read files for FastQC.
-
-| FastQC check | Pilot result across eight files |
-|---|---|
-| Per base sequence quality (confidence in base calls) | 8 PASS |
-| Adapter Content (known adapter sequences) | 8 PASS |
-| Per base sequence content (proportions of A, C, G and T at each position) | 8 FAIL |
-
-Ethan inspected read 1 of SRR3217276. These are two rows from its existing `fastqc_data.txt`, rounded to one decimal place.
-
-| Read position | A (%) | C (%) | G (%) | T (%) |
-|---:|---:|---:|---:|---:|
-| 1 | 14.9 | 48.4 | 24.4 | 12.2 |
-| 100 | 27.5 | 22.4 | 23.1 | 27.0 |
-
-Ethan’s observation about the end of the read was “its waay more balanced.” The percentages describe how often each base appeared across reads at that position. FastQC reports unidentified bases (N) in a separate module, which passed for this file. These are technical checks on the first four subsets. Evidence of full-run trimming is still needed for the cacao project. [Bora records and course workflow](../projects/Semester-Project/index.qmd)
-
-*November 30 project record organized with AI assistance from Ethan’s files and reported output.*

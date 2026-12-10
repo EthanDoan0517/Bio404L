@@ -579,42 +579,14 @@ on your own and try to come up with some ideas of what this might mean, biologic
 
 # Quick Start Guide
 
-The rerunnable implementation is [scripts/dge_follow_up.R](../scripts/dge_follow_up.R).
-Open the notebook project root before sourcing it. It verifies all input checksums,
-reuses the completed October 19 model, and produces the October 19 wrap-up outputs.
-
 ```r
-source("scripts/dge_follow_up.R")
+# After preparing tx2gene and samples
+quant_files <- setNames(file.path(dir, "quant_data", samples$quant_folder, "quant.sf"), samples$sample_id)
+txi <- tximport(quant_files, type = "salmon", tx2gene = tx2gene)
+samples$group <- factor(paste(samples$Geographic.Location, samples$Temperature, sep = "_"))
+dds <- DESeqDataSetFromTximport(txi, colData = samples, design = ~ group)
+dds <- dds[rowSums(counts(dds)) >= 10, ]
+dds <- DESeq(dds)
+res_maine_21C_29C <- results(dds, contrast = c("group", "Maine_29C", "Maine_21C"), alpha = 0.05)
+plotMA(res_maine_21C_29C, ylim = c(-2, 2))
 ```
-
-The original October 5 R script is preserved in Downloads and in the preparation
-backup. It contains incomplete installation commands and the `__MACOSX/._` sidecar
-path, so it is historical reference rather than the analysis entry point.
-
-## Verified execution record, November 2, 2026
-
-This is an automatically generated processing record, not a reconstructed account
-of what happened during class. AI-generated code is identified in its script header.
-
-The October 19 fitted dataset and all 14 source-file MD5 checksums were checked.
-The fit contains 13,358 genes after the >=10-total-count filter and 12 samples
-(three per temperature/location group). No samples were removed. The original
-analysis remains in `Documents/Codex/2026-10-19/go-x20/outputs/BIOL404_lab_2026-10-19`.
-
-Twenty of 29,926 transcript IDs are absent from the original transcript-to-gene
-mapping and were omitted by `tximport`. The exact IDs and their read shares are
-recorded in the new results folder. They were not assigned invented gene IDs.
-
-See [DGE visualizations and follow-up](dge-wrap-up-viz.qmd) for the completed,
-verified exports and figures. The teaching examples above are shown as code;
-the maintained script contains the full metadata naming and alignment checks.
-
-## Questions for my own review
-
-The instructor's questions in the lab remain for me to answer in my own words.
-Historical participation, personal reflections, and biological interpretations
-have not been filled in by the assistant.
-
-## Inputs for the cacao comparison
-
-The class figures above are from 12 fruit-fly libraries. The [cacao project](../projects/Semester-Project/index.qmd) uses 20 libraries, their matched Salmon estimates and the cacao transcript-to-gene map.
