@@ -26,10 +26,7 @@ listing:
 
 ## About this project
 
-Briefly describe which dataset and big bioinformatic tasks that best describe the project!
-
-This is up to you to fill out when you are ready. It should also be updated as often
-as needed as the scope changes!
+We used RNA-seq data from 10 wild and 10 cultivated cacao trees. Each library contained pooled leaf and flower tissue from one tree. We used Salmon to estimate transcript abundance, tximport to get gene counts, and DESeq2 to see which genes differed in expression between the groups.
 
 
 ## Concept notes and other ideas
