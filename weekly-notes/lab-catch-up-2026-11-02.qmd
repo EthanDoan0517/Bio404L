@@ -53,32 +53,12 @@ all rows, to limit memory use. The exact selection is saved. GO uses the install
 versioned fly annotation database instead of an unverified hard-coded hub ID.
 These implementation choices are documented on the guided-lab page.
 
-[Recorded contrast_summary.csv](../results/drosophila-2026-11-02/contrast_summary.csv)
-
-| comparison | denominator | numerator | genes | padj_available | FDR_below_0.05 | UP | DOWN | missing_padj |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Maine_29C_vs_21C | Maine_21C | Maine_29C | 13358 | 13086 | 1293 | 50 | 49 | 272 |
-| Panama_29C_vs_21C | Panama_21C | Panama_29C | 13358 | 13086 | 2533 | 58 | 164 | 272 |
-| Panama_vs_Maine_21C | Maine_21C | Panama_21C | 13358 | 13086 | 376 | 12 | 13 | 272 |
-| Panama_vs_Maine_29C | Maine_29C | Panama_29C | 13358 | 13086 | 725 | 10 | 18 | 272 |
-
-[Recorded GO_summary.csv](../results/drosophila-2026-11-02/GO_summary.csv)
-
-| set | query_genes | mapped_query_genes | mapped_universe | BP_terms |
-| --- | --- | --- | --- | --- |
-| All | 99 | 99 | 13086 | 10 |
-| Up | 50 | 50 | 13086 | 15 |
-| Down | 49 | 49 | 13086 | 2 |
-
-::: {.callout-note collapse="true"}
-### R code used to display both tables
-
-```r
+```{r}
+#| echo: false
 out <- "../results/drosophila-2026-11-02"
 knitr::kable(read.csv(file.path(out,"contrast_summary.csv")))
 knitr::kable(read.csv(file.path(out,"GO_summary.csv")))
 ```
-:::
 
 Significance in the summary is BH-adjusted p <0.05. UP/DOWN also require shrunken
 log2 fold change >1 or <-1, respectively. A positive effect means higher in the

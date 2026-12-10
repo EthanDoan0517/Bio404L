@@ -146,7 +146,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../projects/Semester-Project/index.html">
- <span class="dropdown-text">Which genes differ in expression between wild and cultivated cacao?</span></a>
+ <span class="dropdown-text">Semester-Project</span></a>
   </li>  
     </ul>
   </li>
@@ -187,8 +187,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>The function <code>qurtoutils::make_project(projectname = "...")</code> simplifies the process of creating a new project subdirectory. A new directory is created under the <code>projects/</code> directory, using the name specified in the argument <code>projectname</code>.</p>
-<p>In R, this command lists the project directory. The <a href="../projects/Semester-Project/index.html">cacao project page</a> links the results, scripts and input records.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_tree</span>(<span class="st">"Semester-Project"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The project has the following directory structure:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fs<span class="sc">::</span><span class="fu">dir_tree</span>(<span class="st">"Semester-Project"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Semester-Project
++-- idea-note1.qmd
+\-- index.qmd</code></pre>
+</div>
+</div>
 <p>The <code>index.qmd</code> file for the project will automatically search for weekly meeting notes and reading notes that have the same <code>projects</code> tag as the name for the newly made project.</p>
 
 

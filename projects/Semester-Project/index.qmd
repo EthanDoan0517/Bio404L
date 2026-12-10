@@ -1,23 +1,48 @@
 ---
-title: "Which genes differ in expression between wild and cultivated cacao?"
-subtitle: "BIOL 404L semester project · Ethan Doan and Hannah Daniel"
+title: 'Semester-Project'
+format: html
+listing:
+  - id: reading-notes
+    contents: "../../reading-notes/*.qmd"
+    type: table
+    fields: [year, title, author]
+    include:
+      projects: "*Semester-Project*"
+  - id: other-ideas
+    contents: "idea*.qmd"
+    type: table
+    fields: [date, title]
+    sort-ui: false
+    filter-ui: false
+  - id: timeline
+    sort-ui: false
+    filter-ui: false
+    contents: "../../weekly-notes/*.qmd"
+    type: table
+    fields: [title, projects, keywords]
+    include:
+      projects: "*Semester-Project*"
 ---
+
+## About this project
+
+**Research question.** Which genes differ in expression between wild and cultivated cacao?
 
 We compared RNA from 10 wild and 10 cultivated *Theobroma cacao* trees. Each tree contributed one library containing both leaf and flower tissue. The data come from [BioProject PRJNA314774](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA314774) and [SRA study SRP071585](https://www.ncbi.nlm.nih.gov/sra?term=SRP071585). The [sample sheet](records/samples.csv) gives the run accession, BioSample and group for each tree.
 
 [Scripts, data and run order](workflow.qmd) · [20 Salmon estimates and transcript-to-gene map](records/salmon-estimates.zip)
 
-## What did we compare?
+### What did we compare?
 
 Salmon estimated transcript abundance from each library. We combined transcripts into gene counts using tximport. DESeq2 compared cultivated trees with wild trees. Wild trees were the reference group. The final comparison used all 20 full runs. The [four-run pilot](../../guided-labs/sra-fastqc-trim.qmd#cacao-pilot) was an earlier quality check on partial reads.
 
-## Do the samples separate overall?
+### Do the samples separate overall?
 
 ![Each dot represents one tree. Nearby dots have similar expression profiles on these axes. Wild and cultivated trees overlap on PC1 (38% of the variation) and PC2 (11%).](figures/Cacao-PCA-Group.svg){fig-alt="PCA of 20 trees. Both groups appear in the far-left cluster and overlap across the two axes." width=760}
 
 [Sample coordinates](records/QMD-PCA-coordinates.csv) · [Variance explained](records/QMD-PCA-variance.csv)
 
-## Which genes differed?
+### Which genes differed?
 
 There weren’t very distinct clusters in the PCA, but 37 genes differed in expression. Of the 19,273 genes with an adjusted *P* value, 37 had adjusted *P* < 0.05. In cultivated trees, 16 had higher RNA levels and 21 had lower RNA levels relative to wild trees.
 
@@ -29,7 +54,7 @@ There weren’t very distinct clusters in the PCA, but 37 genes differed in expr
 
 One dot represents a gene. Counts increase to the right. Blue dots mark significant genes. The two panels show the same comparison. In the right panel, apeglm pulls uncertain fold changes toward zero. The [DESeq2 results table](records/Cultivated-vs-Wild-DESeq2-QMD.csv.gz) supplies the gene counts. The [Bora log](records/Bora-qmd-731951.txt) records three optimizer warnings during shrinkage, so individual apeglm estimates warrant caution.
 
-## What functions did those genes share?
+### What functions did those genes share?
 
 Of the 37 genes, 23 differed by more than twofold using **ashr** estimates (absolute log₂ fold change > 1). Of those 23 genes, eight had Gene Ontology Biological Process annotations in the enrichment test. The same four genes mapped to both protein folding and protein maturation. All four had higher RNA levels in cultivated trees.
 
@@ -46,8 +71,25 @@ Protein folding included 4 of 8 selected annotated genes and 174 of 9,956 backgr
 
 [ashr estimates for all genes](records/Cultivated-vs-Wild-ashr-QMD.csv.gz) · [GO results, including gene IDs and background ratios](records/Cacao-All-GO-BP-QMD.csv)
 
-## What can we conclude?
+### What can we conclude?
 
 Wild and cultivated trees overlapped in overall expression while individual genes differed. Four genes linked to protein folding and maturation had higher RNA levels in cultivated trees. Because the libraries pooled leaves and flowers, the data cannot tell us which tissue contributed the difference. A follow-up would compare leaves with leaves and flowers with flowers.
 
 **Data and credits.** CIRAD deposited the RNA-seq data. Ethan Doan and Hannah Daniel presented the cacao analysis in BIOL 404L with Xyrus Maurer-Alcalá, Department of Biology, William & Mary. The results and interpretation here follow the team’s poster and flash talk. AI assistance with transcription, code adaptation and site preparation is documented in the [workflow](workflow.qmd#code-provenance).
+
+## Concept notes and other ideas
+
+:::{#other-ideas}
+:::
+
+
+## Reading notes
+
+:::{#reading-notes}
+:::
+
+
+## Weeks in which I worked on this project
+
+:::{#timeline}
+:::

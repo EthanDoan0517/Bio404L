@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../projects/Semester-Project/index.html">
- <span class="dropdown-text">Which genes differ in expression between wild and cultivated cacao?</span></a>
+ <span class="dropdown-text">Semester-Project</span></a>
   </li>  
     </ul>
   </li>
@@ -178,7 +178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overview-of-todays-lab" id="toc-overview-of-todays-lab" class="nav-link" data-scroll-target="#overview-of-todays-lab">Overview of today’s lab</a></li>
   <li><a href="#downloading-inspecting-and-trimming-sra-datasets" id="toc-downloading-inspecting-and-trimming-sra-datasets" class="nav-link" data-scroll-target="#downloading-inspecting-and-trimming-sra-datasets">Downloading, inspecting, and trimming SRA datasets</a></li>
   <li><a href="#before-we-get-started" id="toc-before-we-get-started" class="nav-link" data-scroll-target="#before-we-get-started">Before we get started</a></li>
-  <li><a href="#connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab" id="toc-connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab" class="nav-link" data-scroll-target="#connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab">Connecting to <code>bora.sciclone.wm.edu</code> and preparing for today’s lab</a></li>
+  <li><a href="#connecting-to-hpc.example.edu-and-preparing-for-todays-lab" id="toc-connecting-to-hpc.example.edu-and-preparing-for-todays-lab" class="nav-link" data-scroll-target="#connecting-to-hpc.example.edu-and-preparing-for-todays-lab">Connecting to <code>hpc.example.edu</code> and preparing for today’s lab</a></li>
   <li><a href="#downloading-sra-datasets" id="toc-downloading-sra-datasets" class="nav-link" data-scroll-target="#downloading-sra-datasets">Downloading SRA datasets</a></li>
   <li><a href="#unpacking-sra-datasets" id="toc-unpacking-sra-datasets" class="nav-link" data-scroll-target="#unpacking-sra-datasets">Unpacking SRA datasets</a></li>
   <li><a href="#trimming-raw-sra-datasets" id="toc-trimming-raw-sra-datasets" class="nav-link" data-scroll-target="#trimming-raw-sra-datasets">Trimming raw SRA datasets</a></li>
@@ -265,14 +265,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="before-we-get-started">Before we get started</h2>
 <p>Today, we will be using previously published data from Zhao <strong>et al.</strong> (2015). On Blackboard you will see a PDF of the paper, as well as the <code>DGE.Drosophila.Metadata.csv</code> file. You will need the information in this file, which includes all the relevant metadata associated with the experiment. While you will rely on this file today to download the raw sequencing data (<code>SRR numbers</code>), you will be updating this file in the next <code>qmd</code> file, as this lab/page is focused <strong>solely</strong> on the initial data downloading and processing.</p>
 </section>
-<section id="connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab" class="level2">
-<h2 class="anchored" data-anchor-id="connecting-to-bora.sciclone.wm.edu-and-preparing-for-todays-lab">Connecting to <code>bora.sciclone.wm.edu</code> and preparing for today’s lab</h2>
+<section id="connecting-to-hpc.example.edu-and-preparing-for-todays-lab" class="level2">
+<h2 class="anchored" data-anchor-id="connecting-to-hpc.example.edu-and-preparing-for-todays-lab">Connecting to <code>hpc.example.edu</code> and preparing for today’s lab</h2>
 <p>We are going to first access the HPC again, as you did in our first lab. Refer to your notes as needed!</p>
 <ol type="1">
 <li><p>Download your empty lab reposity from GitHub (only need to do this the first day)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Move into your lab folder (this should be in the <code>scr10</code> directory)</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/Biol404L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Make a new directory called <code>raw_read_prep</code> if you have not already!</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="In case you get stumped">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -575,7 +575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Copy the output location! You will paste it in the next command!</p>
 <p>Download <strong><em>all</em></strong> the <code>.html</code> to your current working directory on your laptop.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="st">"etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/raw_read_prep/*.html"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/raw_read_prep/*.html"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <hr>
 </section>
@@ -587,9 +587,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
 <ol type="1">
 <li><p>Use <code>ssh</code> to log onto <code>bora</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> etdoan@bora.sciclone.wm.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Move into your <code>raw_read_prep</code> directory inside your Biol404L directory</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/Biol404L/raw_read_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER/raw_read_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Activate your conda <code>sra_prep</code> container (make sure to load miniforge3 first)</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniforge3/24.9.2-0</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate sra_prep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>

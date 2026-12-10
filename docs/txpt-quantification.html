@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Ethan Doan">
+<meta name="dcterms.date" content="2026-09-09">
+<meta name="keywords" content="salmon, read-mapping, hpc">
 
-<title>Transcript quantification – Ethan Doan’s Lab Notebook</title>
+<title>Transcript Quantification – Ethan Doan’s Lab Notebook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -111,7 +149,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./projects/Semester-Project/index.html">
- <span class="dropdown-text">Which genes differ in expression between wild and cultivated cacao?</span></a>
+ <span class="dropdown-text">Semester-Project</span></a>
   </li>  
     </ul>
   </li>
@@ -126,34 +164,401 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#goals-of-the-lab-overall" id="toc-goals-of-the-lab-overall" class="nav-link active" data-scroll-target="#goals-of-the-lab-overall">Goals of the lab overall</a>
+  <ul class="collapse">
+  <li><a href="#for-your-success-in-the-lab" id="toc-for-your-success-in-the-lab" class="nav-link" data-scroll-target="#for-your-success-in-the-lab">For your success in the lab</a></li>
+  </ul></li>
+  <li><a href="#lab-deep-dive" id="toc-lab-deep-dive" class="nav-link" data-scroll-target="#lab-deep-dive">Lab Deep-dive</a>
+  <ul class="collapse">
+  <li><a href="#overview-of-todays-lab" id="toc-overview-of-todays-lab" class="nav-link" data-scroll-target="#overview-of-todays-lab">Overview of today’s lab</a></li>
+  <li><a href="#moving-files-salmon-transcript-abundance" id="toc-moving-files-salmon-transcript-abundance" class="nav-link" data-scroll-target="#moving-files-salmon-transcript-abundance">Moving files, <code>Salmon</code>, Transcript Abundance!</a></li>
+  <li><a href="#preparing-todays-lab" id="toc-preparing-todays-lab" class="nav-link" data-scroll-target="#preparing-todays-lab">Preparing today’s lab</a></li>
+  <li><a href="#preparing-the-salmon-index" id="toc-preparing-the-salmon-index" class="nav-link" data-scroll-target="#preparing-the-salmon-index">Preparing the <code>Salmon</code> index</a></li>
+  <li><a href="#quantify-transcript-abundance" id="toc-quantify-transcript-abundance" class="nav-link" data-scroll-target="#quantify-transcript-abundance">Quantify Transcript Abundance!</a></li>
+  <li><a href="#downloading-the-salmon-quantification-files" id="toc-downloading-the-salmon-quantification-files" class="nav-link" data-scroll-target="#downloading-the-salmon-quantification-files">Downloading the <code>Salmon</code> quantification files</a></li>
+  </ul></li>
+  <li><a href="#quick-start-guide" id="toc-quick-start-guide" class="nav-link" data-scroll-target="#quick-start-guide">Quick Start Guide</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Transcript quantification</h1>
+<h1 class="title">Transcript Quantification</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ethan Doan </p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 9, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>salmon, read-mapping, hpc</p>
+  </div>
+</div>
 
 </header>
 
 
-<p><a href="./guided-labs/txpt-quantification.html">Open the maintained transcript quantification lab</a>.</p>
+<section id="goals-of-the-lab-overall" class="level1">
+<h1>Goals of the lab overall</h1>
+<p>The skills acquired in this lab class are crucial for bioinformatic tasks using molecular data, such as data analysis, scripting, and working in high-performance computing (HPC) environments. My hope is that you donâ€™t just type the commands into the terminal and move on – I would like you to <strong><em>think</em></strong> about what these commands are doing and start imagining how they could be useful in analyzing your own data.</p>
+<section id="for-your-success-in-the-lab" class="level2">
+<h2 class="anchored" data-anchor-id="for-your-success-in-the-lab">For your success in the lab</h2>
+<p>Each lab is inteded to be a reference point for you on various bioinformatic tasks. To make the most of these labs, please treat them like a <strong>personal resource</strong>, so adjust any specific commands accordingly.</p>
+<hr>
+</section>
+</section>
+<section id="lab-deep-dive" class="level1">
+<h1>Lab Deep-dive</h1>
+<hr>
+<section id="overview-of-todays-lab" class="level3">
+<h3 class="anchored" data-anchor-id="overview-of-todays-lab">Overview of today’s lab</h3>
+<p>Today’s lab will include preparing data for transcript quantification with the pseudo-alignment tool, <a href="https://combine-lab.github.io/salmon/getting-started/introduction/">Salmon</a>.</p>
+<p>This work largely includes uploading and downloading data to and from the W&amp;M’s HPC. The transcriptome and genome are already prepared for you, along with the list of “decoys” (genome sequence names), which Salmon requires.</p>
+<p>As in prior guided-labs, this lab will walkthrough the quantification using <strong><em>only one</em></strong> of the sequencing runs. You will need to repeat this for all of them.</p>
+<p>It is important to acknowledge that there are existing tools/workflows that do automate many of these steps for you, such as the fantastic NextFlow-Core’s <a href="https://github.com/nf-core/rnaseq">RNA-seq workflow</a>. While this emphasizes reproducibility, the greatest aim in this lab course is to build your comfort interacting with the HPC and handling files. This is where repetition is really powerful, as it really is <strong>practice, practice, practice</strong>!</p>
+<p>Make sure to ask questions as needed!</p>
+</section>
+<section id="moving-files-salmon-transcript-abundance" class="level3">
+<h3 class="anchored" data-anchor-id="moving-files-salmon-transcript-abundance">Moving files, <code>Salmon</code>, Transcript Abundance!</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="">Logging on to the HPC!</label></li>
+<li><label><input type="checkbox" checked="">Uploading files to the HPC</label></li>
+<li><label><input type="checkbox" checked="">Quantifying transcript abundance</label></li>
+<li><label><input type="checkbox" checked="">Downloading the resulting table(s)!</label></li>
+<li><label><input type="checkbox" checked="">Setting up for Differential Gene Expression</label></li>
+</ul>
+<hr>
+</section>
+<section id="preparing-todays-lab" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-todays-lab">Preparing today’s lab</h2>
+<p>Today, we will be using previously published <em>Drosophila melanogaster</em> genome and transcriptome, which were taken from NCBI’s RefSeq database, along with a file containing the names of the genome sequences (these will be Salmon’s “decoys”).</p>
+<p>This will include uploading files to the HPC and doing a little bit of file manipulation to prepare everything.</p>
+<ol type="1">
+<li><p>Download the files for today from Blackboard</p>
+<ul>
+<li><code>Drosophila.Genome.fasta</code></li>
+<li><code>Drosophila.Transcriptome.fasta</code></li>
+<li><code>Drosophila.decoys.txt</code></li>
+</ul></li>
+<li><p>Open <strong>two</strong> terminal windows.</p></li>
+<li><p>In <strong>one</strong> of those terminals, log onto the HPC</p></li>
+<li><p>On the HPC and in your lab folder in <code>scr10</code>, you should (hopefully) have a <code>transcript_quantification</code> folder. If you do not, then make one <strong>in your lab folder</strong></p></li>
+<li><p>Move into the <code>transcript_quantification</code> folder</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER/transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Use <code>pwd</code> to view the <code>PATH</code> to this folder. Make sure to copy this path!</p></li>
+<li><p>You will use your <strong>local</strong> terminal (not connected to the HPC) to upload data to the <code>transcript_quantification</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local Git Bash: course files found on this computer.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Desktop/Guided_DGE_Data/Guided_DGE_Data</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>scp</code> works by moving files <strong>from</strong> a location <strong>to</strong> another location.</p>
+<p>By putting the files from your computer first, <code>scp</code> will copy those files <strong>from</strong> your computer <strong>to</strong> the HPC. Later, we will do the reverse.</p></li>
+<li><p>Once your <strong>local</strong> terminal says the files have uploaded, you can close it.</p></li>
+<li><p>In the remote (HPC) terminal, check that the files are there.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="In case you get stumped">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>In case you get stumped
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use the <code>ls</code> command to view everything in your folder!</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>You should see all three files there!</p></li>
+<li><p>Make a new folder for <code>Salmon</code>’s outputs, <code>Salmon_Quant</code></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="In case you get stumped">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>In case you get stumped
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use the <code>mkdir</code> command to make a new folder!</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> Salmon_Quant</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div></li>
+</ol>
+<hr>
+</section>
+<section id="preparing-the-salmon-index" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-the-salmon-index">Preparing the <code>Salmon</code> index</h2>
+<p><code>Salmon</code> is a pseudo-alignment tool, which quickly “aligns” your raw reads to a transcriptome. To do make this fast and accurate, <code>Salmon</code> needs the transcriptome formatted in a specific way to facilitate its work. This is called <code>indexing</code> and is a common step for many bioinformatic tools.</p>
+<ol type="1">
+<li><p>To generate the indexed dataset for <code>Salmon</code>, we need to prepare a file with the transcriptome <strong>and</strong> genome together since we are using the genome as a “decoy” to improve the mRNA quantification. This is easily done with another wonderful terminal command, <code>cat</code>.</p>
+<p><code>cat</code> can either show you everything inside a file or “concatenate” (merge) files together. Today we will merge the genome and transcriptome.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="How `cat` works">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>How <code>cat</code> works
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>cat</code> merges files together in the order that you provide them. This means that every subsequent file is “merged” to the bottom of the prior file(s).</p>
+<p>This is really important as <code>Salmon</code> expects the genome (our “decoy”) sequences to be at the bottom of the file. So you just put the transcriptome first followed by the genome and make sure to store the output, using <code>&gt;</code> to a new file.</p>
+<p>The command is below to help illustrate this! While we are using just two files, this command will work for any number of files!</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> Drosophila.Transcriptome.fasta Drosophila.Genome.fasta <span class="op">&gt;</span> Drosophila.Txm_Gnm.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></li>
+<li><p>You can now remove the <code>Drosophila.Transcriptome.fasta</code> and <code>Drosophila.Genome.fasta</code> files from the HPC.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="In case you get stumped">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>In case you get stumped
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-i</span> Drosophila.Transcriptome.fasta Drosophila.Genome.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div></li>
+<li><p>Now we can prepare to generate the <code>Salmon</code> index. First, load <code>conda</code> and activate the <code>txpt_quant</code> container.</p>
+<p>If you do not have the <code>txpt_quant</code> container, refer back to the <code>access-setup-hpc</code> guided lab on how to make new containers and install software.</p></li>
+<li><p>With your container active, you need to make another job submission script! Go ahead and copy the <code>fastq_trim.sh</code> script and save it as <code>salmon_run.sh</code>.</p></li>
+<li><p>Inside this script, you will need to remove the exising <code>fastp</code> command, then add the following commands to generate the <code>index</code> that <code>Salmon</code> needs for our <em>Drosophila</em> data.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">salmon</span> index <span class="dt">\</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">-p</span> 8 <span class="dt">\</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">-d</span> Drosophila.decoys.txt <span class="dt">\</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">-i</span> dmel_index <span class="dt">\</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">-t</span> Drosophila.Txm_Gnm.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here is a breakdown of the command:</p>
+<ul>
+<li><code>index</code>: tells <code>Salmon</code> that we are preparing its index</li>
+<li><code>-p</code>: number of threads to use (this should ideally be the same as <code>--ntasks</code>)</li>
+<li><code>-d</code>: PATH to the <code>decoys.txt</code> file (these are just the name of the genome sequences)</li>
+<li><code>-i</code>: what you would like <code>Salmon</code> to name your index</li>
+<li><code>-t</code>: PATH to the merge transcriptome and genome fasta files</li>
+</ul></li>
+<li><p>All you need to do now is submit the job submission script!</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="In case you get stumped">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>In case you get stumped
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> salmon_run.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div></li>
+</ol>
+<hr>
+</section>
+<section id="quantify-transcript-abundance" class="level2">
+<h2 class="anchored" data-anchor-id="quantify-transcript-abundance">Quantify Transcript Abundance!</h2>
+<p>With the index prepared, it is fairly easy to start quantifying transcript abundance from <strong>each</strong> of the trimmed reads, which were prepared before.</p>
+<ol type="1">
+<li><p>First, let’s update the existing <code>salmon_run.sh</code> file. This time instead of deleting the command, let’s leave it there. However, add one <code>#</code> in front of each line in the command to “comment out” the command. This will prevent it from being run each time this script is submitted.</p>
+<p>This is a nice way to leave useful bits of code in these job submission scripts that we use rarely. It can serve as a nice reference for later!</p></li>
+<li><p>Now add the command to run the quantification to the <code>salmon_run.sh</code> script.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">salmon</span> quant <span class="at">-i</span> dmel_index <span class="dt">\</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>   <span class="at">-l</span> A <span class="dt">\</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>   <span class="at">-1</span> ../raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz <span class="dt">\</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>   <span class="at">-2</span> ../raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz <span class="dt">\</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>   <span class="at">-p</span> 8 <span class="dt">\</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>   <span class="at">-o</span> Salmon_Quant/Dmel_Maine_21C_Rep1_Quant</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here is a breakdown of the command:</p>
+<ul>
+<li><code>quant</code>: tells <code>Salmon</code> that we are quantifying transcript expression</li>
+<li><code>-i</code>: PATH to the <code>Salmon</code> index</li>
+<li><code>-l</code>: specify what type of sequencing library we used (<code>A</code> tells <code>Salmon</code> to determine this automatically)</li>
+<li><code>-1</code>: PATH to the <code>forward</code> reads</li>
+<li><code>-2</code>: PATH to the <code>reverse</code> reads</li>
+<li><code>-p</code>: number of threads to use (this should ideally be the same as <code>--ntasks</code>)</li>
+<li><code>-o</code>: what you would like <code>Salmon</code> to name the output directories it is going to make</li>
+</ul>
+<p>There are some placeholder names that you can update!</p></li>
+</ol>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The steps below are to show you how to run the transcript quantification with <strong>just one</strong> set of trimmed reads.</p>
+<p>You will need to update the names as appropriate.</p>
+<p>This <em>can</em> be automated a bit more, but I want to stress that being pushed to touch and update these files repeatedly will help it become more familiar and easy to do!</p>
+</div>
+</div>
+<ol start="3" type="1">
+<li><p>For each of the sets of reads, it would be best to provide the <strong>full</strong> path to the trimmed reads in the script. Especially, as you should be working in your <code>transcript_quantification</code> folder, we do not have to any confusing navigation.</p>
+<p>The paths below use my <code>scr10</code> directory on the HPC.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">salmon</span> quant <span class="dt">\</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">-i</span> dmel_index <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">-l</span> A <span class="dt">\</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">-1</span> ~/scr10/YOUR_LAB_FOLDER/raw_read_prep/Dmel_Maine_21C_Rep1.Fwd.20q.80nt.fastq.gz <span class="dt">\</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">-2</span> ~/scr10/YOUR_LAB_FOLDER/raw_read_prep/Dmel_Maine_21C_Rep1.Rev.20q.80nt.fastq.gz <span class="dt">\</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">-p</span> 8 <span class="dt">\</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">-o</span> Salmon_Quant/Dmel_Maine_21C_Rep1_Quant</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can see that I added the sample information to the <code>-o</code> to make it clear which set of trimmed reads were being processed.</p></li>
+<li><p>Submit the <code>salmon_run.sh</code> script and feel free to update it with new sets of reads and repeat!</p></li>
+<li><p>Sit back and rest for a moment! We are finally about to touch some results! Yay!</p></li>
+</ol>
+<hr>
+</section>
+<section id="downloading-the-salmon-quantification-files" class="level2">
+<h2 class="anchored" data-anchor-id="downloading-the-salmon-quantification-files">Downloading the <code>Salmon</code> quantification files</h2>
+<p>We will be using R-Studio for a brief moment, before downloading the output transcript-level quantification files from <code>Salmon</code></p>
+<ol type="1">
+<li><p>With R-Studio open, go to the <code>File</code> menu and select <code>New Project</code></p></li>
+<li><p>In the pop-up menu select <code>New Directory</code></p></li>
+<li><p>Then choose <code>New Project</code> and name the new directory <code>Guided_DGE_Analysis</code></p></li>
+<li><p>When prompted, use the menu to put this project as a <code>sub-directory</code> of your <code>Desltop</code></p></li>
+<li><p>You should see the <code>Guided_DGE_Analysis</code> on your <code>Desktop</code></p></li>
+<li><p>Inside that folder, make the following new folders</p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked=""><code>quant_data</code></label></li>
+<li><label><input type="checkbox" checked=""><code>metadata</code></label></li>
+<li><label><input type="checkbox" checked=""><code>results</code></label></li>
+</ul></li>
+<li><p>Open a new terminal and move into <code>quant_data</code> folder</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="In case you get stumped">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>In case you get stumped
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Desktop/Guided_DGE_Analysis/quant_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div></li>
+<li><p>Once inside your <code>quant_data</code>, we can download ALL of the <code>Salmon</code> outputs. Each sample will be in its own folder. To make it easy, get the <code>PATH</code>, using <code>pwd</code>, to the <code>Salmon_Quant</code> folder on the HPC.</p>
+<p>**Make sure you are in the <code>quant_data</code> folder before continuing!</p>
+<p>When ready, we will use <code>scp</code> to download the data <strong>from</strong> the HPC <strong>to</strong> our <code>quant_data</code> folder locally.</p>
+<p>In your <strong>local</strong> terminal, use <code>scp</code> to download the data.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled" title="For Mac Users">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>For Mac Users
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sometimes the terminal hates the <code>wildcard</code> character, <code>*</code>. To force it to use it in a way that makes sense, you just need to slightly adjust the <code>scp</code> command</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div></li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="quick-start-guide" class="level1">
+<h1>Quick Start Guide</h1>
+<hr>
+<p>This is for your reference in the future, so you don’t have to slog through all the work above! Also, what a great way to practice this week :)</p>
+<p>Below, the steps are numbered with emtpy code blocks below them. Copy-paste your commands there!</p>
+<ol type="1">
+<li><p>Log onto the HPC</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USERNAME@hpc.example.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Move into your <code>transcript_quantification</code> folder on the HPC</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/scr10/YOUR_LAB_FOLDER/transcript_quantification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>In a new terminal, copy files for today’s lab to the <code>transcript_quantification</code> folder on the HPC</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local Git Bash: course files found on this computer.</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Desktop/Guided_DGE_Data/Guided_DGE_Data</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> Drosophila.Genome.fasta Drosophila.Transcriptome.fasta Drosophila.decoys.txt YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Prepare the <code>Salmon</code> index files! – ONLY NEEDS TO BE DONE ONE TIME!</p>
+<ol type="a">
+<li><p>Merge the transcriptome and genome files into one file</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> Drosophila.Transcriptome.fasta Drosophila.Genome.fasta <span class="op">&gt;</span> Drosophila.Txm_Gnm.fasta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Edit your <code>salmon_run.sh</code> file to run just the index-creation step</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load miniforge3/24.9.2-0</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate txpt_quant</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># First use: copy the SLURM script without overwriting an existing one.</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-n</span> ../Slurm_Scripts/sra_fastq_trim.sh salmon_run.sh</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace fastp with salmon index; use Drosophila.decoys.txt.</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> salmon_run.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Submit the <code>salmon_run.sh</code> script</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> salmon_run.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol></li>
+<li><p>Use <code>Salmon</code> to quantify transcript-level abundances</p>
+<ol type="a">
+<li><p>Edit your <code>salmon_run.sh</code> file to run just the quantification steps with the appropriate pair of reads</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wait for indexing to succeed; comment out the index command.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Add salmon quant with the paired trimmed reads for each sample.</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> salmon_run.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Submit the <code>salmon_run.sh</code> script</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> salmon_run.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Repeat!</p></li>
+</ol></li>
+<li><p>In your local terminal, move into the <code>quant_data</code> folder inside the <code>Guided_DGE_Analysis</code> folder that you already created</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Local Git Bash; if Desktop is redirected, use its actual location.</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/Desktop/Guided_DGE_Analysis/quant_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Download all the outputs from the <code>Salmon_Quant</code> folder on the HPC to the <code>quant_data</code> on your computer</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">scp</span> <span class="at">-r</span> <span class="st">"YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/transcript_quantification/Salmon_Quant/Dmel*"</span> .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
+<p>Completion verified on October 5, 2026; see the <a href="./weekly-notes/lab-completion-audit.html">HPC product audit</a>. Checkmarks record current verified completion, not the date each task originally occurred.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -57,19 +57,19 @@ in the next `qmd` file, as this lab/page is focused **solely** on the initial
 data downloading and processing.
 
 
-## Connecting to `bora.sciclone.wm.edu` and preparing for today's lab
+## Connecting to `hpc.example.edu` and preparing for today's lab
 
 We are going to first access the HPC again, as you did in our first lab. Refer to
 your notes as needed!
 
 1. Download your empty lab reposity from GitHub (only need to do this the first day)
    ```bash
-   ssh etdoan@bora.sciclone.wm.edu
+   ssh YOUR_USERNAME@hpc.example.edu
    ```
 
 2. Move into your lab folder (this should be in the `scr10` directory)
    ```bash
-   cd ~/scr10/Biol404L
+   cd ~/scr10/YOUR_LAB_FOLDER
    ```
 
 3. Make a new directory called `raw_read_prep` if you have not already!
@@ -370,7 +370,7 @@ of where you currently are. This should be where the `.html` files are stored.
 laptop.
 
    ```bash
-   scp "etdoan@bora.sciclone.wm.edu:~/scr10/Biol404L/raw_read_prep/*.html" .
+   scp "YOUR_USERNAME@hpc.example.edu:~/scr10/YOUR_LAB_FOLDER/raw_read_prep/*.html" .
    ```
 
 ---
@@ -386,12 +386,12 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 
 1. Use `ssh` to log onto `bora`
    ```bash
-   ssh etdoan@bora.sciclone.wm.edu
+   ssh YOUR_USERNAME@hpc.example.edu
    ```
 
 2. Move into your `raw_read_prep` directory inside your Biol404L directory
    ```bash
-   cd ~/scr10/Biol404L/raw_read_prep
+   cd ~/scr10/YOUR_LAB_FOLDER/raw_read_prep
    ```
 
 3. Activate your conda `sra_prep` container (make sure to load miniforge3 first)

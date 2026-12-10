@@ -488,24 +488,13 @@ All new analysis code was generated with Codex and is marked in
 [dge_follow_up.R](../scripts/dge_follow_up.R). This section records actual code
 execution. Personal answers and poster interpretations remain for the student.
 
-| comparison | denominator | numerator | genes | padj_available | FDR_below_0.05 | UP | DOWN | missing_padj |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Maine_29C_vs_21C | Maine_21C | Maine_29C | 13358 | 13086 | 1293 | 50 | 49 | 272 |
-| Panama_29C_vs_21C | Panama_21C | Panama_29C | 13358 | 13086 | 2533 | 58 | 164 | 272 |
-| Panama_vs_Maine_21C | Maine_21C | Panama_21C | 13358 | 13086 | 376 | 12 | 13 | 272 |
-| Panama_vs_Maine_29C | Maine_29C | Panama_29C | 13358 | 13086 | 725 | 10 | 18 | 272 |
-
-[Download the recorded table](../results/drosophila-2026-11-02/contrast_summary.csv).
-
-::: {.callout-note collapse="true"}
-### R code used to display these records
-
-```r
+```{r}
+#| label: verified-dge-summary
+#| echo: false
 out <- "../results/drosophila-2026-11-02"
 stopifnot(file.exists(file.path(out, "run_status.json")))
 knitr::kable(read.csv(file.path(out, "contrast_summary.csv")))
 ```
-:::
 
 `UP` means shrunken log2 fold change >1 and padj <0.05; `DOWN` means shrunken
 log2 fold change <-1 and padj <0.05. The numerator is listed explicitly in the
@@ -524,21 +513,11 @@ in the teaching example, to keep memory use manageable. The selection is saved.
 
 ### Ontology exports
 
-| set | query_genes | mapped_query_genes | mapped_universe | BP_terms |
-| --- | --- | --- | --- | --- |
-| All | 99 | 99 | 13086 | 10 |
-| Up | 50 | 50 | 13086 | 15 |
-| Down | 49 | 49 | 13086 | 2 |
-
-[Download the recorded table](../results/drosophila-2026-11-02/GO_summary.csv).
-
-::: {.callout-note collapse="true"}
-### R code used to display these records
-
-```r
+```{r}
+#| label: verified-go-summary
+#| echo: false
 knitr::kable(read.csv(file.path(out, "GO_summary.csv")))
 ```
-:::
 
 The analysis uses the installed, versioned `org.Dm.eg.db` 3.20.0 rather than a
 hard-coded AnnotationHub record. Its database metadata and R session versions

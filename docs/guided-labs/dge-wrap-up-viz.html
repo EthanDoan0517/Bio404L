@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../projects/Semester-Project/index.html">
- <span class="dropdown-text">Which genes differ in expression between wild and cultivated cacao?</span></a>
+ <span class="dropdown-text">Semester-Project</span></a>
   </li>  
     </ul>
   </li>
@@ -499,95 +499,80 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="verified-outputs-november-2-2026" class="level2">
 <h2 class="anchored" data-anchor-id="verified-outputs-november-2-2026">Verified outputs, November 2, 2026</h2>
 <p>All new analysis code was generated with Codex and is marked in <a href="../scripts/dge_follow_up.R">dge_follow_up.R</a>. This section records actual code execution. Personal answers and poster interpretations remain for the student.</p>
-<table class="caption-top table">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <colgroup>
+<col style="width: 20%">
+<col style="width: 12%">
 <col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
+<col style="width: 6%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 13%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>comparison</th>
-<th>denominator</th>
-<th>numerator</th>
-<th>genes</th>
-<th>padj_available</th>
-<th>FDR_below_0.05</th>
-<th>UP</th>
-<th>DOWN</th>
-<th>missing_padj</th>
+<th style="text-align: left;">comparison</th>
+<th style="text-align: left;">denominator</th>
+<th style="text-align: left;">numerator</th>
+<th style="text-align: right;">genes</th>
+<th style="text-align: right;">padj_available</th>
+<th style="text-align: right;">FDR_below_0.05</th>
+<th style="text-align: right;">UP</th>
+<th style="text-align: right;">DOWN</th>
+<th style="text-align: right;">missing_padj</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Maine_29C_vs_21C</td>
-<td>Maine_21C</td>
-<td>Maine_29C</td>
-<td>13358</td>
-<td>13086</td>
-<td>1293</td>
-<td>50</td>
-<td>49</td>
-<td>272</td>
+<td style="text-align: left;">Maine_29C_vs_21C</td>
+<td style="text-align: left;">Maine_21C</td>
+<td style="text-align: left;">Maine_29C</td>
+<td style="text-align: right;">13358</td>
+<td style="text-align: right;">13086</td>
+<td style="text-align: right;">1293</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">272</td>
 </tr>
 <tr class="even">
-<td>Panama_29C_vs_21C</td>
-<td>Panama_21C</td>
-<td>Panama_29C</td>
-<td>13358</td>
-<td>13086</td>
-<td>2533</td>
-<td>58</td>
-<td>164</td>
-<td>272</td>
+<td style="text-align: left;">Panama_29C_vs_21C</td>
+<td style="text-align: left;">Panama_21C</td>
+<td style="text-align: left;">Panama_29C</td>
+<td style="text-align: right;">13358</td>
+<td style="text-align: right;">13086</td>
+<td style="text-align: right;">2533</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">272</td>
 </tr>
 <tr class="odd">
-<td>Panama_vs_Maine_21C</td>
-<td>Maine_21C</td>
-<td>Panama_21C</td>
-<td>13358</td>
-<td>13086</td>
-<td>376</td>
-<td>12</td>
-<td>13</td>
-<td>272</td>
+<td style="text-align: left;">Panama_vs_Maine_21C</td>
+<td style="text-align: left;">Maine_21C</td>
+<td style="text-align: left;">Panama_21C</td>
+<td style="text-align: right;">13358</td>
+<td style="text-align: right;">13086</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">272</td>
 </tr>
 <tr class="even">
-<td>Panama_vs_Maine_29C</td>
-<td>Maine_29C</td>
-<td>Panama_29C</td>
-<td>13358</td>
-<td>13086</td>
-<td>725</td>
-<td>10</td>
-<td>18</td>
-<td>272</td>
+<td style="text-align: left;">Panama_vs_Maine_29C</td>
+<td style="text-align: left;">Maine_29C</td>
+<td style="text-align: left;">Panama_29C</td>
+<td style="text-align: right;">13358</td>
+<td style="text-align: right;">13086</td>
+<td style="text-align: right;">725</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">272</td>
 </tr>
 </tbody>
 </table>
-<p><a href="../results/drosophila-2026-11-02/contrast_summary.csv">Download the recorded table</a>.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>R code used to display these records
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="st">"../results/drosophila-2026-11-02"</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">file.exists</span>(<span class="fu">file.path</span>(out, <span class="st">"run_status.json"</span>)))</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">read.csv</span>(<span class="fu">file.path</span>(out, <span class="st">"contrast_summary.csv"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </div>
 </div>
 <p><code>UP</code> means shrunken log2 fold change &gt;1 and padj &lt;0.05; <code>DOWN</code> means shrunken log2 fold change &lt;-1 and padj &lt;0.05. The numerator is listed explicitly in the table. The original four-comparison fit was reused only after its inputs matched their saved checksums. P-values are unchanged by the shrinkage step.</p>
@@ -612,55 +597,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The heatmap uses rlog-transformed data and row z-scores for the top 1,000 variable genes. This is an explicit visualization change from clustering all 13,358 rows in the teaching example, to keep memory use manageable. The selection is saved.</p>
 <section id="ontology-exports" class="level3">
 <h3 class="anchored" data-anchor-id="ontology-exports">Ontology exports</h3>
-<table class="caption-top table">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th>set</th>
-<th>query_genes</th>
-<th>mapped_query_genes</th>
-<th>mapped_universe</th>
-<th>BP_terms</th>
+<th style="text-align: left;">set</th>
+<th style="text-align: right;">query_genes</th>
+<th style="text-align: right;">mapped_query_genes</th>
+<th style="text-align: right;">mapped_universe</th>
+<th style="text-align: right;">BP_terms</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>All</td>
-<td>99</td>
-<td>99</td>
-<td>13086</td>
-<td>10</td>
+<td style="text-align: left;">All</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">13086</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr class="even">
-<td>Up</td>
-<td>50</td>
-<td>50</td>
-<td>13086</td>
-<td>15</td>
+<td style="text-align: left;">Up</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">13086</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td>Down</td>
-<td>49</td>
-<td>49</td>
-<td>13086</td>
-<td>2</td>
+<td style="text-align: left;">Down</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">13086</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
-<p><a href="../results/drosophila-2026-11-02/GO_summary.csv">Download the recorded table</a>.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>R code used to display these records
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">read.csv</span>(<span class="fu">file.path</span>(out, <span class="st">"GO_summary.csv"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </div>
 </div>
 <p>The analysis uses the installed, versioned <code>org.Dm.eg.db</code> 3.20.0 rather than a hard-coded AnnotationHub record. Its database metadata and R session versions are saved with the results. <code>FLYBASECG</code> keys were checked. The comparison-specific universe starts with 13,086 genes with nonmissing adjusted p-values, then <code>enrichGO</code> limits it to genes annotated to the requested ontology. For the combined BP result, the effective annotated universe is 10,756 and the annotated query contains 70 genes (see the exported BgRatio and GeneRatio).</p>
