@@ -146,3 +146,7 @@ Review the changes before committing. Open the published page after deployment t
 
 
 Completion verified on October 5, 2026; see the [HPC product audit](../weekly-notes/lab-completion-audit.qmd). Checkmarks record current verified completion, not the date each task originally occurred.
+
+## Current notebook location
+
+The source for this notebook is [EthanDoan0517/Bio404L](https://github.com/EthanDoan0517/Bio404L). The [cacao project](../projects/Semester-Project/index.qmd) and the six guided labs are available on this site.

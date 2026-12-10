@@ -12,3 +12,17 @@ listing:
 Each week, add the new set of guided lab pages. These will be worked on together and are to serve as
 a guided tutorial. There will be places to make updates to ***customize*** commands to your files,
 PATHs, and anything specific to your computer.
+
+
+## Guided labs and project records
+
+| Guided lab | Work recorded |
+|---|---|
+| [Access and HPC setup](access-setup-hpc.qmd) | Connecting to Bora and using the scheduler |
+| [Connecting with GitHub](connecting-with-github.qmd) | Keeping and publishing the Quarto notebook |
+| [SRA data and read trimming](sra-fastqc-trim.qmd) | Retrieving paired reads and checking quality. The [cacao pilot](sra-fastqc-trim.qmd#cacao-pilot) used four partial runs. |
+| [Transcript quantification](txpt-quantification.qmd) | Building a reference index and quantifying RNA with Salmon |
+| [Differential expression](diff-gene-expression.qmd) | Importing estimates and comparing groups with DESeq2 |
+| [DGE visualization and GO](dge-wrap-up-viz.qmd) | Fold-change estimates, figures and Biological Process analysis |
+
+[The full cacao project](../projects/Semester-Project/index.qmd) uses 20 full sequencing libraries. The [class completion record](../weekly-notes/lab-catch-up-2026-11-02.qmd) distinguishes verified output from student-written responses.

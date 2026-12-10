@@ -411,3 +411,9 @@ Below, the steps are numbered with emtpy code blocks below them. Copy-paste your
 
 
 Completion verified on October 5, 2026; see the [HPC product audit](../weekly-notes/lab-completion-audit.qmd). Checkmarks record current verified completion, not the date each task originally occurred.
+
+## Cacao project connection record
+
+On November 30, Ethan connected to Bora from Windows using the Cloudflare VPN. The remote prompt displayed `[bora]`. The cacao index file he located was `/sciclone/home/etdoan/scr10/Biol404L/CHOCOLATE_2026-11-09/reference/cacao_index/index.ssi`. The saved file and build log identify the project directory for the next session. [Project record](../projects/Semester-Project/index.qmd)
+
+*November 30 project record organized with AI assistance from Ethan’s files and reported output.*

@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../projects/Semester-Project/index.html">
- <span class="dropdown-text">Semester-Project</span></a>
+ <span class="dropdown-text">Which genes differ in expression between wild and cultivated cacao?</span></a>
   </li>  
     </ul>
   </li>
@@ -193,6 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#verified-execution-record-november-2-2026" id="toc-verified-execution-record-november-2-2026" class="nav-link" data-scroll-target="#verified-execution-record-november-2-2026">Verified execution record, November 2, 2026</a></li>
   <li><a href="#questions-for-my-own-review" id="toc-questions-for-my-own-review" class="nav-link" data-scroll-target="#questions-for-my-own-review">Questions for my own review</a></li>
+  <li><a href="#inputs-for-the-cacao-comparison" id="toc-inputs-for-the-cacao-comparison" class="nav-link" data-scroll-target="#inputs-for-the-cacao-comparison">Inputs for the cacao comparison</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -295,7 +296,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"BiocManager"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>For the remaining software, I will provide you with <em>one</em> install command, and you will have to install the remaining software in the list that follows. You will likely be prompted to update things when trying to install the additional software. When that happens just update all the packages, <code>a</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"tximport"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"tximport"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"readr"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"DESeq2"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"apeglm"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"txdbmaker"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"AnnotationDbi"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="st">"pheatmap"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul class="task-list">
 <li><label><input type="checkbox" checked=""><code>readr</code></label></li>
 <li><label><input type="checkbox" checked=""><code>DESeq2</code></label></li>
@@ -308,7 +315,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Note that you will only need to install the software ONE time!</p>
 <ol start="3" type="1">
 <li><p>Now that everything is installed, we need to “import” those tools. Again, I will provide a single example, and you should go ahead and repeat it for all the tools installed.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"tximport"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"tximport"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"readr"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"DESeq2"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"apeglm"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"txdbmaker"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"AnnotationDbi"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"pheatmap"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <p>Great, now the tools for <code>R</code> are all loaded and prepared! We now need to do a little more preparation before we can do the analysis itself.</p>
 <hr>
@@ -556,6 +569,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="questions-for-my-own-review" class="level2">
 <h2 class="anchored" data-anchor-id="questions-for-my-own-review">Questions for my own review</h2>
 <p>The instructor’s questions in the lab remain for me to answer in my own words. Historical participation, personal reflections, and biological interpretations have not been filled in by the assistant.</p>
+</section>
+<section id="inputs-for-the-cacao-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="inputs-for-the-cacao-comparison">Inputs for the cacao comparison</h2>
+<p>The class figures above are from 12 fruit-fly libraries. The <a href="../projects/Semester-Project/index.html">cacao project</a> uses 20 libraries, their matched Salmon estimates and the cacao transcript-to-gene map.</p>
 
 
 </section>

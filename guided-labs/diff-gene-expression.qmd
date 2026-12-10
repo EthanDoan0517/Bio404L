@@ -119,6 +119,12 @@ You will likely be prompted to update things when trying to install the addition
 software. When that happens just update all the packages, `a`.
    ```r
    BiocManager::install("tximport")
+   BiocManager::install("readr")
+   BiocManager::install("DESeq2")
+   BiocManager::install("apeglm")
+   BiocManager::install("txdbmaker")
+   BiocManager::install("AnnotationDbi")
+   BiocManager::install("pheatmap")
    ```
 
    - [x] `readr`
@@ -135,6 +141,12 @@ will provide a single example, and you should go ahead and repeat it for all the
 tools installed.
    ```r
    library("tximport")
+   library("readr")
+   library("DESeq2")
+   library("apeglm")
+   library("txdbmaker")
+   library("AnnotationDbi")
+   library("pheatmap")
    ```
 
 Great, now the tools for `R` are all loaded and prepared! We now need to do a little
@@ -602,3 +614,7 @@ the maintained script contains the full metadata naming and alignment checks.
 The instructor's questions in the lab remain for me to answer in my own words.
 Historical participation, personal reflections, and biological interpretations
 have not been filled in by the assistant.
+
+## Inputs for the cacao comparison
+
+The class figures above are from 12 fruit-fly libraries. The [cacao project](../projects/Semester-Project/index.qmd) uses 20 libraries, their matched Salmon estimates and the cacao transcript-to-gene map.

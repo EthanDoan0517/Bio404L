@@ -5,6 +5,8 @@ format: html
 # Ethan Doan — BIO404L
 
 This notebook documents my Introduction to Bioinformatics Lab work for Fall 2026.
+
+**Semester project:** [Wild and cultivated cacao](projects/Semester-Project/index.qmd) · [Scripts, data and run order](projects/Semester-Project/workflow.qmd) · [Six guided labs](guided-labs/index.qmd).
 My GitHub repository is [EthanDoan0517/Bio404L](https://github.com/EthanDoan0517/Bio404L).
 My HPC account is `etdoan@bora.sciclone.wm.edu`; course work belongs in `~/scr10/Biol404L`.
 

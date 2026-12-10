@@ -1,0 +1,7 @@
+---
+title: "Reproducing the cacao analysis"
+---
+
+[Project results](index.qmd) · [README on GitHub](https://github.com/EthanDoan0517/Bio404L/blob/main/projects/Semester-Project/README.md)
+
+{{< include README.md >}}

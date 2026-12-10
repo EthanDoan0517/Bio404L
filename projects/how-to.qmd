@@ -6,9 +6,9 @@ format: html
 The function `qurtoutils::make_project(projectname = "...")` simplifies the process of creating a new project subdirectory.
 A new directory is created under the `projects/` directory, using the name specified in the argument `projectname`.
 
-The project has the following directory structure:
+In R, this command lists the project directory. The [cacao project page](Semester-Project/index.qmd) links the results, scripts and input records.
 
-```{r}
+```r
 fs::dir_tree("Semester-Project")
 
 ```

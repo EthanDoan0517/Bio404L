@@ -1,0 +1,11 @@
+Submitted batch job 731951
+    Zhu, A., Ibrahim, J.G., Love, M.I. (2018) Heavy-tailed prior distributions for
+    sequence count data: removing the noise and preserving large differences.
+    Bioinformatics. https://doi.org/10.1093/bioinformatics/bty895
+Warning messages:
+1: In nbinomGLM(x = x, Y = YNZ, size = size, weights = weightsNZ, offset = offsetNZ,  :
+  the line search routine failed, unable to sufficiently decrease the function value
+2: In nbinomGLM(x = x, Y = YNZ, size = size, weights = weightsNZ, offset = offsetNZ,  :
+  the line search routine failed, unable to sufficiently decrease the function value
+3: In nbinomGLM(x = x, Y = YNZ, size = size, weights = weightsNZ, offset = offsetNZ,  :
+  the line search routine failed, unable to sufficiently decrease the function value

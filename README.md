@@ -1,6 +1,12 @@
 # Bio404L
 
-[Published notebook](https://ethandoan0517.github.io/Bio404L/)
+[Published individual notebook](https://ethandoan0517.github.io/Bio404L/)
+
+## Cacao semester project
+
+[Verified results and figures](https://ethandoan0517.github.io/Bio404L/projects/Semester-Project/) · [Cacao scripts, inputs and run order](projects/Semester-Project/README.md) · [Six guided-lab sources](guided-labs/).
+
+## Earlier course labs
 
 Catch-up work: [prior-lab audit](weekly-notes/lab-catch-up-2026-11-02.qmd),
 [October 5 DGE lab](guided-labs/diff-gene-expression.qmd), and
@@ -20,7 +26,6 @@ Salmon files. Configure `DROSOPHILA_DATA_DIR`, `DROSOPHILA_MAPPING_FILE`, and
 `DROSOPHILA_BASE_RESULTS` if inputs are stored elsewhere. The November 2 catch-up
 reused the verified fit rather than rerunning the base analysis.
 
-This update covers work assigned before November 2. Current-day project drafts
-were kept outside the publishing checkout and are not part of this update.
+The November 2 catch-up record covers the earlier fruit-fly labs. The separate cacao project above records the final 20-library comparison.
 Student answers, hypotheses, poster text, and interpretations must be written
 and reviewed by the students, consistent with the course AI policy.
